@@ -94,8 +94,12 @@ blockquote p:first-child::first-letter {
   font: 500 1.42em/1 var(--display);
   margin-right: 0.025em;
 }
-blockquote em {
+blockquote em,
+article > p > em:only-child {
   color: var(--gold);
+}
+article > p:has(> em:only-child) {
+  text-wrap: balance;
 }
 blockquote p:last-child {
   font-size: 1.19em;
@@ -488,7 +492,10 @@ footer {
   article {
     width: 100%;
     padding: 0;
-    font: 400 13pt/1.39 var(--body);
+    font: 400 12.5pt/1.34 var(--body);
+  }
+  article > p {
+    margin-bottom: 0.62em;
   }
   article .chapter {
     color: inherit;
@@ -514,6 +521,7 @@ footer {
   }
   blockquote p:first-child::first-letter,
   blockquote em,
+  article > p > em:only-child,
   article strong {
     color: #80501f;
   }
@@ -524,7 +532,8 @@ footer {
     margin: 0 0 7mm;
   }
   article h3,
-  article h3:first-of-type {
+  article h3:first-of-type,
+  article h3:has(button) {
     font-size: 15pt;
     color: #80501f;
     padding: 3mm 0 1mm;
@@ -533,7 +542,7 @@ footer {
   }
   article h3 button {
     display: block;
-    padding: 3mm 0 1mm;
+    padding: 0;
   }
   article h3 + p,
   article h3 + p[hidden],

@@ -26,9 +26,17 @@ description: Explore the lands within the Broken Ring Mountains, from the forest
 
 <div class="compass-rule" aria-hidden="true"><span><i></i></span></div>
 
-The **Broken Ring Mountains** encircle the northern ice fields, the forests of the west, and the broad plain at the heart of the realm. The range takes its name from a wide gap in the south, where the peaks give way to desert.
+Ask a woodcutter to draw a map of the world, and chances are they’ll begin with the forest. Ask a sailor, and the first line on the page will be the coast.
 
-Rivers and trade routes link the peoples of the Ring. What one town grows in the fields just beyond its gates, another must bring in by ship.
+*Yet sooner or later, both will draw the mountains.*
+
+The **Broken Ring Mountains** form a vast, irregular arc around the known world. Within their embrace lie frozen shores, ancient forests and fertile plains. To the east, the land gives way to open sea. In the south, a great gap in the mountains opens onto the desert.
+
+Over countless generations, the peoples of the Broken Ring have built kingdoms, carved cities into mountains and raised settlements along the banks of great rivers. Each has its own customs, ambitions and understanding of the world they share.
+
+Though separated by great distances, their lives are woven together by trade, necessity and the roads that run between them.
+
+*The mountains gave the Ring its name. In time, the name came to mean everything within them.*
 
 ### The North
 
