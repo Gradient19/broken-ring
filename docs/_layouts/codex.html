@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0e3439">
   <meta name="description" content="{{ page.description | escape }}">
-  <title>{{ page.title | escape }} · Világkalauz</title>
+  <title>{{ page.title | escape }} · World Guide</title>
   <style>
     :root {
       --ink: #163539; --deep: #0c3035; --paper: #f9f4e7; --line: #cabb9d;
@@ -98,6 +98,9 @@
       .chapter { padding-top: 1.7rem }
       article { padding-inline: 1.15rem }
     }
+    @media (max-width: 360px) {
+      nav { gap: .75rem; font-size: .79rem }
+    }
     @media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }
     @page { size: A4; margin: 16mm 19mm }
     @media print {
@@ -124,49 +127,49 @@
     }
   </style>
 </head>
-<body id="fel">
-  <a class="skip" href="#nyitany">Ugrás a szöveghez</a>
+<body id="top">
+  <a class="skip" href="#prologue">Skip to content</a>
   <header class="bar">
     <div class="row">
-      <a class="brand" href="#fel" aria-label="Gradient19 · Broken Ring főoldal">
+      <a class="brand" href="#top" aria-label="Gradient19 · Broken Ring home">
         <svg aria-hidden="true" viewBox="0 0 58 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
           <path d="M2 28 17 10l4 4L28 3l8 13 5-7 15 19M9 28h15l4-9 5 9h16M14 22l7-8m15 2 6 7M24 10l4 3 3-4M2 32h54"/>
         </svg>
         <span>GRADIENT<b>/19</b></span>
       </a>
-      <nav aria-label="Tartalom">
-        <a href="#nyitany">Nyitány</a>
-        <a href="#az-ismert-vilag">Az ismert világ</a>
-        <button id="nyomtatas" type="button" aria-label="Nyomtatás vagy mentés PDF-ként" hidden>
+      <nav aria-label="Contents">
+        <a href="#prologue">Prologue</a>
+        <a href="#the-known-realm">The Known Realm</a>
+        <button id="print-guide" type="button" aria-label="Print or save as PDF" hidden>
           <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
             <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h2"/>
           </svg>
-          <span>Nyomtatás</span>
+          <span>Print</span>
         </button>
       </nav>
     </div>
   </header>
   <main>
     <div class="hero">
-      <img src="assets/deli-tores.webp" width="2172" height="724" alt="Egy vándor nézi a Tört-hegység déli nyílását. A folyóvölgyön túl, a sziklák között homokdűnék látszanak." fetchpriority="high">
+      <img src="assets/deli-tores.webp" width="2172" height="724" alt="A traveler looks across a river valley toward the dunes beyond the southern gap in the Broken Ring Mountains." fetchpriority="high">
       <div class="title">
         <h1 lang="en">{{ page.title | escape }}</h1>
-        <div class="edition">Világkalauz <i aria-hidden="true"></i> <span lang="en">{{ page.edition | escape }}</span></div>
+        <div class="edition">World Guide <i aria-hidden="true"></i> <span lang="en">{{ page.edition | escape }}</span></div>
       </div>
     </div>
-    <article aria-label="A Broken Ring világa">
-      <h2 class="chapter" id="nyitany">Nyitány</h2>
+    <article aria-label="The world of Broken Ring">
+      <h2 class="chapter" id="prologue">Prologue</h2>
       {{ content }}
     </article>
   </main>
   <footer>
     <div class="row">
       <span class="folio">Broken Ring &nbsp;·&nbsp; {{ page.catalogue | escape }}</span>
-      <a href="#fel">Vissza az elejére <span aria-hidden="true">↑</span></a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
   <script>
-    const printButton = document.getElementById('nyomtatas');
+    const printButton = document.getElementById('print-guide');
     printButton.hidden = false;
     printButton.addEventListener('click', () => window.print());
 
@@ -179,7 +182,7 @@
       button.type = 'button';
       button.textContent = heading.textContent;
       heading.id = button.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g,'-');
-      copy.id = heading.id + '-leiras';
+      copy.id = heading.id + '-description';
       button.setAttribute('aria-controls', copy.id);
       heading.replaceChildren(button);
       function show(open) {
@@ -190,10 +193,23 @@
       show(i === 0 || location.hash === '#' + heading.id);
       areas.push({heading, show});
     });
-    window.addEventListener('hashchange', () => {
+    // Keep bookmarks from the original Hungarian edition working.
+    const oldLinks = new Map([
+      ['#fel', '#top'], ['#nyitany', '#prologue'], ['#az-ismert-vilag', '#the-known-realm'],
+      ['#eszak', '#the-north'], ['#nyugat', '#the-west'], ['#a-kozponti-videk', '#the-heartlands'],
+      ['#kelet', '#the-east'], ['#del', '#the-south']
+    ]);
+    function followLink() {
+      const target = oldLinks.get(location.hash);
+      if (target) {
+        location.replace(target);
+        return;
+      }
       const area = areas.find(item => '#' + item.heading.id === location.hash);
       if (area) area.show(true);
-    });
+    }
+    window.addEventListener('hashchange', followLink);
+    followLink();
   </script>
 </body>
 </html>

@@ -1,46 +1,46 @@
 ---
 layout: codex
 title: Broken Ring
-lang: hu
+lang: en
 catalogue: GST-001
 edition: Free Edition
-description: Mit rajzolna a térképére egy westwatchi favágó és egy frostharbori hajós? Fedezd fel a Tört-hegység vidékeit a Broken Ring világkalauzában.
+description: Explore the lands within the Broken Ring Mountains, from the forests of Westwatch to the shores of the Vestrielle Sea and the shifting sands of the Southern Wastes.
 ---
 
-> Kérj meg egy westwatchi favágót, hogy rajzolja le az ismert világot. Valószínűleg az erdővel kezdi majd.
+> Ask a woodcutter from Westwatch to draw you a map of the known world. Chances are they’ll start with the forest.
 >
-> Kérj meg egy frostharbori hajóst ugyanerre. Ő a partvonalat fogja először meghúzni.
+> Ask a sailor from Frostharbor for the same favor, and the first line on the page will be the coast.
 >
-> A két térkép aligha hasonlít majd egymásra. Egy dologban azonban mindketten egyetértenek.
+> Lay the maps side by side and you might wonder whether they show the same world. Then trace the mountains with your finger.
 >
-> A hegyek csaknem teljes gyűrűként ölelik körül az ismert világot.
+> On either map, they’ll lead you in a great arc, almost all the way back to where you began.
 >
-> *Délen azonban a gyűrű megtörik.*
+> *In the south, the ring breaks.*
 >
-> Azon túl homok terül el, ameddig a szem ellát. És ha hinni lehet a délről érkező utazóknak, tegnap még valamivel messzebb kezdődött.
+> Beyond the gap, sand stretches as far as the eye can see. And if you believe the travelers coming up from the south, yesterday the sand began a little farther away.
 
-<h2 id="az-ismert-vilag">Az ismert világ</h2>
+<h2 id="the-known-realm">The Known Realm</h2>
 
-A **Tört-hegység** hatalmas ívben fogja közre az északi jégvidéket, a nyugati erdőket és a középső síkságot. A vonulat déli szakaszán széles rés nyílik a sivatag felé. A hegyek megszakadó gyűrűjéről kapta nevét a Broken Ring.
+The **Broken Ring Mountains** encircle the northern ice fields, the forests of the west, and the broad plain at the heart of the realm. The range takes its name from a wide gap in the south, where the peaks give way to desert.
 
-A gyűrűn belül élő népeket a folyók és a kereskedelmi utak kötik össze. Ami az egyik vidéken mindennapos, azért máshol hosszú utat kell megtenni.
+Rivers and trade routes link the peoples of the Ring. What one town grows in the fields just beyond its gates, another must bring in by ship.
 
-### Észak
+### The North
 
-A hegyvidék gazdag ércekben, de kevés a művelhető föld. Frostharbor kikötőjében a kereskedők fizetik a helyi őrséget. A távolból érkező hajók rakományának fontos része az élelmiszer.
+The northern mountains are rich in ore, but farmland is scarce. Ships bring much of the region’s food to ports such as Frostharbor, where local merchants pay the wages of the town guard.
 
-### Nyugat
+### The West
 
-Westwatch környékén sok család él fakitermelésből. Az erdő belsejében elf közösségek laknak. A favágók és az elfek sokáig békében megfértek egymás mellett. Ahogy a fakitermelés egyre beljebb húzódik, mind gyakrabban támad vita arról, hol vághatnak még fát az emberek.
+Many families around Westwatch make their living cutting timber. For many years, the woodcutters and the elves of the deep forest lived in peace. As logging crews push farther into the woods, disputes over where humans may fell trees have grown more frequent.
 
-### A központi vidék
+### The Heartlands
 
-A síkságot termékeny folyóvölgyek tagolják. Az emberi királyság fővárosa két tó mellett, folyók találkozásánál épült. A városrészek között csatornákon és széles hidakon közlekednek.
+Fertile river valleys cross the central plain. Where the rivers meet, the capital of the human kingdom stands beside twin lakes. Broad bridges link the city’s districts. Below them, boats carry passengers along a network of canals.
 
-### Kelet
+### The East
 
-A keleti mocsárvidéken túl a Vestrielle Sea partja húzódik. A partról a nyílt víz felé nézve már nem látszanak a Tört-hegység csúcsai.
+Beyond the eastern marshes lies the Vestrielle Sea. From the shore, the horizon to the east is an unbroken line of open water.
 
-### Dél
+### The South
 
-A hegylánc déli nyílásán túl a Southern Wastes sivataga terül el. A dél felől érkezők szerint a sivatag terjeszkedik, de abban már nem értenek egyet, hogy milyen gyorsan.
+The desert beyond the gap in the mountains is known as the Southern Wastes. Travelers returning from the south say the sands are advancing, though their accounts differ on how fast.
