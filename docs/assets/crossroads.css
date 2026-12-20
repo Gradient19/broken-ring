@@ -1,0 +1,947 @@
+#br-crossroads .brs-page {
+  --deep: #071627;
+  --gold: #ffda98;
+  --paper: #f9f2df;
+  --line: #cba26599;
+  container: brn / inline-size;
+  isolation: isolate;
+  position: relative;
+  background: var(--deep);
+  color: var(--paper);
+  font: 400 18px/1.35 var(--body);
+  text-align: left;
+  color-scheme: dark;
+}
+#br-crossroads .brs-page * {
+  box-sizing: border-box;
+}
+#br-crossroads .brs-page [hidden] {
+  display: none !important;
+}
+#br-crossroads .brs-page :where(header, h2, p, main, article, figure, section, button) {
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: 0;
+  box-shadow: none;
+  border-radius: 0;
+  font: inherit;
+  letter-spacing: normal;
+  color: inherit;
+  text-align: inherit;
+  text-transform: none;
+}
+#br-crossroads .brs-page button {
+  appearance: none;
+  touch-action: manipulation;
+  min-height: 44px;
+}
+#br-crossroads .brs-page button:focus-visible {
+  outline: 2px solid #ffe4ab;
+  outline-offset: 4px;
+}
+#br-crossroads .brs-page svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.55;
+  display: block;
+  flex: none;
+}
+#br-crossroads .brs-page img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-height: none;
+  max-width: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+#br-crossroads .compass-rule {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  position: relative;
+  z-index: 1;
+}
+#br-crossroads .compass-rule:before,
+#br-crossroads .compass-rule:after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent 0%, #d1af76cc 95%, #e3bc76 100%);
+}
+#br-crossroads .compass-rule:after {
+  transform: rotate(180deg);
+}
+#br-crossroads .compass-rule span {
+  border: 1px solid #e8ba6e77;
+  width: 25px;
+  height: 25px;
+  position: relative;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+#br-crossroads .compass-rule i {
+  position: absolute;
+  width: 37px;
+  height: 40px;
+  clip-path: polygon(
+    50% 0,
+    56% 35%,
+    75% 25%,
+    66% 43%,
+    100% 50%,
+    66% 57%,
+    75% 75%,
+    56% 65%,
+    50% 100%,
+    44% 65%,
+    25% 75%,
+    34% 57%,
+    0 50%,
+    34% 43%,
+    25% 25%,
+    44% 35%
+  );
+  background: repeating-conic-gradient(#e9c384 0 45deg, #b68949 45deg 90deg);
+}
+#br-crossroads .field {
+  min-height: clamp(470px, 49cqw, 575px);
+  isolation: isolate;
+  position: relative;
+}
+#br-crossroads .overline {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: 500 11px/1.5 var(--ui);
+  color: #eeca8d;
+  text-transform: uppercase;
+  letter-spacing: 0.21em;
+}
+#br-crossroads .overline i {
+  width: 5px;
+  height: 5px;
+  background: #d6a858;
+  transform: rotate(45deg);
+  display: block;
+}
+#br-crossroads .words p {
+  font: 400 clamp(19px, 2.18cqw, 23px) / 1.39 var(--body);
+  text-wrap: pretty;
+  color: #f8f2e6;
+}
+#br-crossroads .words h2 {
+  color: #fff1cf;
+  font: 500 clamp(31px, 4.7cqw, 51px) / 1.09 var(--display);
+  letter-spacing: 0.008em;
+  text-wrap: balance;
+}
+#br-crossroads .brs-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  font: 500 15px/1.35 var(--ui);
+  color: #ffda98;
+  position: relative;
+}
+#br-crossroads .brs-link svg {
+  width: 19px;
+  height: 19px;
+}
+#br-crossroads .brs-link:after {
+  content: "";
+  height: 1px;
+  position: absolute;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  background: var(--line);
+}
+#br-crossroads .brs-link.quiet {
+  color: #e8e4d8;
+}
+#br-crossroads .brs-link.quiet:after {
+  opacity: 0;
+}
+#br-crossroads .brs-link:hover {
+  color: white;
+}
+#br-crossroads .brs-link:hover:after {
+  opacity: 1;
+  background: var(--gold);
+}
+#br-crossroads .brs-link:hover svg {
+  transform: translateX(2px);
+}
+#br-crossroads .paths {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(16px, 3cqw, 36px);
+  row-gap: 2px;
+  align-items: center;
+}
+#br-crossroads .brs-page .field {
+  display: flex;
+  align-items: center;
+  padding: 4cqw 6% 5cqw;
+  background: radial-gradient(ellipse at 30% 45%, #102b47, transparent 65%);
+}
+#br-crossroads .brs-page .vista {
+  position: absolute;
+  inset: 0 0 0 25%;
+  z-index: -1;
+  isolation: isolate;
+  mask-image: linear-gradient(90deg, transparent, #000 58%);
+  pointer-events: none;
+}
+#br-crossroads .brs-page .vista img {
+  position: absolute;
+  inset: 0;
+  object-position: 40% 50%;
+}
+#br-crossroads .brs-page .vista:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #0b2037 0%, #0b2037df 24%, #0b203787 35%, transparent 56%),
+    linear-gradient(
+      180deg,
+      #071627 0%,
+      #07162799 8%,
+      transparent 27%,
+      transparent 70%,
+      #071627c9 94%,
+      #071627 100%
+    );
+}
+#br-crossroads .brs-page .words {
+  width: 49%;
+  max-width: 462px;
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  text-shadow: 0 2px 6px #05112059;
+}
+#br-crossroads .brs-page h2 {
+  font: 500 clamp(30px, 4.25cqw, 44px) / 1.08 var(--display);
+  letter-spacing: 0.015em;
+  margin: 19px 0;
+}
+#br-crossroads .brs-page h2 strong {
+  display: block;
+  color: #ffdea3;
+  font: 500 1.41em/1.08 var(--display);
+  letter-spacing: 0.015em;
+  margin-top: 3px;
+}
+#br-crossroads .brs-page .words p {
+  max-width: 395px;
+}
+#br-crossroads .facts {
+  display: flex;
+  flex-flow: row wrap;
+  gap: 15px 20px;
+  align-items: center;
+  margin-top: 24px;
+  color: #f3e7d0;
+}
+#br-crossroads .facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font: 500 14px/1.3 var(--ui);
+  white-space: nowrap;
+}
+#br-crossroads .facts span + span {
+  border-left: 1px solid #f4d18c66;
+  padding-left: 20px;
+}
+#br-crossroads .facts svg {
+  height: 18px;
+  width: 18px;
+  color: #e8c082;
+}
+#br-crossroads .brs-page .paths {
+  margin-top: 22px;
+}
+
+#br-crossroads .brs-page {
+  background: #071627;
+  padding: 12px 0 0;
+  isolation: isolate;
+}
+#br-crossroads .brs-page .compass-rule {
+  width: 93%;
+  pointer-events: none;
+}
+#br-crossroads .br-frame {
+  position: relative;
+  display: grid;
+  isolation: isolate;
+  margin-top: -6px;
+}
+#br-crossroads .reel {
+  position: relative;
+  display: grid;
+  grid-area: 1/1;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  overscroll-behavior-x: contain;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+  isolation: isolate;
+}
+#br-crossroads .reel.drag {
+  cursor: grabbing;
+}
+#br-crossroads .reel .field {
+  grid-area: 1/1;
+  min-width: 0;
+  background: radial-gradient(ellipse at 30% 45%, #102b47, transparent 65%), #071627;
+  padding: clamp(36px, 4.7cqw, 74px) max(8.7%, (100% - 1220px)/2) clamp(36px, 4.2cqw, 74px);
+  visibility: hidden;
+}
+#br-crossroads .field:not([inert]),
+#br-crossroads .field.moving {
+  visibility: visible;
+}
+#br-crossroads .reel .field .vista {
+  left: 29%;
+  mask-image: linear-gradient(90deg, transparent, #000 58%);
+}
+#br-crossroads .reel .field .vista:after {
+  background:
+    linear-gradient(90deg, #0b2037 0%, #0b2037ec 23%, #0b203777 38%, transparent 55%),
+    linear-gradient(
+      180deg,
+      #071627 0%,
+      #0716277a 11%,
+      transparent 28%,
+      transparent 73%,
+      #071627af 93%,
+      #071627 100%
+    );
+}
+#br-crossroads .reel .places .vista img {
+  object-position: 72% 45%;
+}
+#br-crossroads .reel .lore .vista img {
+  object-position: 55% 40%;
+}
+#br-crossroads .reel .cartography .vista img {
+  object-position: 64% 50%;
+}
+#br-crossroads .reel .field .words {
+  width: 51%;
+  min-width: 0;
+}
+#br-crossroads .reel .field .words p {
+  max-width: 400px;
+}
+#br-crossroads .reel .field .words h2 {
+  color: #fff1cf;
+}
+#br-crossroads .reel .cartography h2 strong {
+  font-size: 1.26em;
+}
+#br-crossroads .reel .brs-link {
+  padding-right: 3px;
+}
+#br-crossroads .edge {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  min-height: 44px;
+  width: clamp(44px, 5cqw, 55px);
+  aspect-ratio: 1;
+  border: 1px solid #e8c4869e;
+  border-radius: 50%;
+  background: #081b30bf;
+  color: #f8d99e;
+  backdrop-filter: blur(4px);
+  box-shadow: 0 2px 14px #040e1b45;
+}
+#br-crossroads .edge svg {
+  width: 26px;
+  height: 26px;
+  stroke-width: 1.65;
+}
+#br-crossroads .edge.prev {
+  left: 1.45%;
+}
+#br-crossroads .edge.next {
+  right: 1.45%;
+}
+#br-crossroads .edge:hover {
+  background: #1d3852;
+  border-color: #ffe097;
+  color: #fff4d5;
+}
+#br-crossroads .edge:active {
+  background: #315272;
+}
+#br-crossroads .fact-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #e9c687;
+  font: 500 14px/1.26 var(--ui);
+  margin-top: 16px;
+}
+#br-crossroads .fact-location svg {
+  width: 17px;
+  height: 17px;
+}
+#br-crossroads .selector {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  position: relative;
+  padding: 0 6% 14px;
+  gap: 1cqw;
+  margin: 0 auto;
+}
+#br-crossroads .selector:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 2%;
+  right: 2%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d8bb7e55 18% 82%, transparent);
+}
+#br-crossroads .selector button {
+  position: relative;
+  width: min(20cqw, 188px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 20px 4px 11px;
+  color: #c3cfda;
+  font: 500 clamp(14px, 1.58cqw, 16px) / 1.22 var(--ui);
+}
+#br-crossroads .selector button svg {
+  height: 19px;
+  width: 19px;
+}
+#br-crossroads .selector button[aria-current] {
+  background: linear-gradient(180deg, #e4ae5212, transparent);
+  color: #ffdc9f;
+}
+#br-crossroads .selector button[aria-current]:before {
+  position: absolute;
+  content: "";
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #f4c171 20% 80%, transparent);
+}
+#br-crossroads .selector button[aria-current]:after {
+  position: absolute;
+  content: "";
+  width: 7px;
+  height: 7px;
+  top: -3px;
+  left: calc(50% - 3.5px);
+  background: #edc886;
+  outline: 2px solid #0a1a2e;
+  transform: rotate(45deg);
+}
+#br-crossroads .selector button:hover {
+  color: #fff3dc;
+}
+#br-crossroads .voiced {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+#br-crossroads .leaf {
+  grid-area: 1/1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 36% 45%, #122f4b, transparent 72%), #071627;
+  padding: 3px 6% 32px;
+}
+#br-crossroads .leaf-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+#br-crossroads .leaf-head button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  gap: 9px;
+  font: 500 14px/1.2 var(--ui);
+  color: #edce95;
+}
+#br-crossroads .leaf-head .close {
+  margin-right: -9px;
+}
+#br-crossroads .leaf-head button:hover {
+  color: #fff;
+}
+#br-crossroads .subpage {
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  width: 100%;
+  margin: auto;
+}
+#br-crossroads .subpage h2 {
+  font: 500 clamp(28px, 4cqw, 44px) / 1.09 var(--display);
+  color: #ffebc1;
+  margin: 13px 0 18px;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+#br-crossroads .subpage p {
+  font: 400 clamp(18px, 2.1cqw, 22px) / 1.39 var(--body);
+  color: #f9f2df;
+  text-wrap: pretty;
+}
+#br-crossroads .subpage.reading {
+  max-width: 609px;
+  padding: 20px 0 31px;
+}
+#br-crossroads .subpage.reading .prompt {
+  font-style: italic;
+  color: #ffdd9e;
+  margin-top: 12px;
+}
+#br-crossroads .choices {
+  margin-top: 22px;
+  border-bottom: 1px solid #e1bf8047;
+}
+#br-crossroads .choices button {
+  font: 500 16px/1.32 var(--ui);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #fbd696;
+  border-top: 1px solid #e1bf8047;
+  min-height: 52px;
+  padding: 10px 0;
+}
+#br-crossroads .choices button:hover,
+#br-crossroads .catalogue button:hover {
+  background: #f7d0910b;
+  color: white;
+}
+#br-crossroads .choices button:hover svg,
+#br-crossroads .catalogue button:hover svg:last-child {
+  transform: translateX(2px);
+}
+#br-crossroads .directory {
+  max-width: 780px;
+}
+#br-crossroads .directory h2 {
+  margin-bottom: 8px;
+}
+#br-crossroads .filters {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(14px, 3cqw, 30px);
+  flex-wrap: wrap;
+}
+#br-crossroads .filters button {
+  font: 500 15px/1 var(--ui);
+  color: #c6d4df;
+  padding: 0 2px;
+  border-bottom: 2px solid transparent;
+}
+#br-crossroads .filters button[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: #eabc74;
+}
+#br-crossroads .filters button:hover {
+  color: white;
+}
+#br-crossroads .catalogue {
+  display: grid;
+  align-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 213px;
+  column-gap: 4cqw;
+  margin-top: 8px;
+}
+#br-crossroads .catalogue button {
+  border-top: 1px solid #f5d39452;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 71px;
+  padding: 9px 5px 9px 0;
+  font: 400 clamp(19px, 2.3cqw, 23px) / 1.1 var(--body);
+}
+#br-crossroads .catalogue small {
+  display: block;
+  color: #b9c9d7;
+  font: 500 13px/1.35 var(--ui);
+  margin-top: 4px;
+}
+#br-crossroads .catalogue svg {
+  color: #e8c58a;
+  width: 23px;
+  height: 23px;
+}
+#br-crossroads .catalogue svg:last-child {
+  width: 17px;
+  height: 17px;
+  margin-left: auto;
+}
+#br-crossroads .charts {
+  max-width: 810px;
+}
+#br-crossroads .chart-body {
+  display: grid;
+  grid-template-columns: 44% 50%;
+  gap: 6%;
+  align-items: center;
+  margin-top: 26px;
+}
+#br-crossroads .chart-body figure {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: clamp(260px, 31cqw, 345px);
+  outline: 1px solid #f4c78c88;
+  outline-offset: 4px;
+}
+#br-crossroads .chart-body figure img {
+  width: 200%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-position: 50% 50%;
+}
+#br-crossroads .chart-body h2 {
+  font-size: clamp(23px, 3.55cqw, 36px);
+  margin: 18px 0 12px;
+}
+#br-crossroads .chart-body .brs-link {
+  margin-top: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #br-crossroads .brs-link svg,
+  #br-crossroads .choices svg,
+  #br-crossroads .catalogue svg {
+    transition: transform 0.16s ease;
+  }
+  #br-crossroads .edge,
+  #br-crossroads .selector button {
+    transition:
+      color 0.17s ease,
+      background-color 0.15s ease;
+  }
+  #br-crossroads .chart-body figure img {
+    transition: transform 0.38s cubic-bezier(0.22, 0.7, 0.27, 1);
+  }
+}
+@container brn (max-width:860px) {
+  #br-crossroads .reel .field {
+    padding-inline: 10%;
+  }
+  #br-crossroads .reel .field .words {
+    width: 56%;
+  }
+  #br-crossroads .reel .field .words p {
+    font-size: 19px;
+    max-width: 332px;
+  }
+  #br-crossroads .reel .field .vista {
+    left: 31%;
+  }
+  #br-crossroads .reel .field .vista:after {
+    background:
+      linear-gradient(90deg, #0b2037 0%, #0b2037e8 27%, #0b203776 43%, transparent 64%),
+      linear-gradient(
+        180deg,
+        #071627 0%,
+        #07162770 10%,
+        transparent 27%,
+        transparent 71%,
+        #071627af 93%,
+        #071627 100%
+      );
+  }
+  #br-crossroads .paths {
+    column-gap: 19px;
+  }
+  #br-crossroads .brs-link {
+    font-size: 14px;
+    gap: 9px;
+  }
+  #br-crossroads .selector button {
+    width: 21cqw;
+  }
+}
+@container brn (max-width:675px) {
+  #br-crossroads .reel .field {
+    padding-inline: 11% 8%;
+    padding-block: 27px;
+  }
+  #br-crossroads .reel .field .words {
+    width: 62%;
+  }
+  #br-crossroads .reel .field .words p {
+    font-size: 18px;
+    max-width: 310px;
+  }
+  #br-crossroads .reel .field .vista {
+    left: 34%;
+  }
+  #br-crossroads .reel .field .vista:after {
+    background:
+      linear-gradient(90deg, #0b2037 0%, #0b2037e8 30%, #0b2037aa 44%, transparent 69%),
+      linear-gradient(
+        180deg,
+        #071627 0%,
+        #07162770 10%,
+        transparent 27%,
+        transparent 71%,
+        #071627af 93%,
+        #071627 100%
+      );
+  }
+  #br-crossroads .reel .field .words h2 {
+    font-size: 4.8cqw;
+  }
+  #br-crossroads .selector {
+    padding-inline: 3%;
+  }
+  #br-crossroads .selector button {
+    width: 23cqw;
+    gap: 7px;
+    font-size: 14px;
+  }
+  #br-crossroads .reel .field .paths {
+    gap: 14px;
+  }
+  #br-crossroads .reel .field .brs-link {
+    font-size: 13px;
+    gap: 6px;
+  }
+  #br-crossroads .facts {
+    gap: 12px;
+  }
+  #br-crossroads .facts span + span {
+    padding-left: 12px;
+  }
+  #br-crossroads .facts span {
+    font-size: 13px;
+    gap: 7px;
+  }
+  #br-crossroads .catalogue button {
+    gap: 10px;
+  }
+  #br-crossroads .leaf {
+    padding-inline: 5%;
+  }
+  #br-crossroads .chart-body {
+    grid-template-columns: 41% 53%;
+  }
+  #br-crossroads .charts .filters {
+    gap: 14px;
+  }
+}
+@container brn (max-width:580px) {
+  #br-crossroads .brs-page .reel .field {
+    align-items: flex-end;
+    text-align: center;
+    padding: clamp(214px, 52cqw, 265px) 5% 25px;
+    min-height: 610px;
+    background: linear-gradient(#0b2037 54%, #071627);
+  }
+  #br-crossroads .reel .field .vista {
+    inset: 0 0 43%;
+    mask-image: none;
+  }
+  #br-crossroads .reel .field .vista img {
+    object-position: 34% 50%;
+  }
+  #br-crossroads .reel .field.places img {
+    object-position: 73% 50%;
+  }
+  #br-crossroads .reel .field.lore img {
+    object-position: 52% 28%;
+  }
+  #br-crossroads .reel .field.cartography img {
+    object-position: 44% 60%;
+  }
+  #br-crossroads .reel .field .vista:after {
+    background: linear-gradient(
+      180deg,
+      #071627 0%,
+      #07162755 10%,
+      transparent 24%,
+      transparent 38%,
+      #0b2037cf 73%,
+      #0b2037 94%
+    );
+  }
+  #br-crossroads .brs-page .edge {
+    top: 22%;
+    height: 45px;
+    width: 45px;
+    background: #041727bf;
+    border-color: #efd192aa;
+  }
+  #br-crossroads .brs-page .edge.prev {
+    left: 3.3%;
+  }
+  #br-crossroads .brs-page .edge.next {
+    right: 3.3%;
+  }
+  #br-crossroads .reel .field .words {
+    align-items: center;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 420px;
+    min-height: 323px;
+    justify-content: center;
+  }
+  #br-crossroads .reel .field .words h2 {
+    font-size: clamp(26px, 7cqw, 34px);
+    line-height: 1.03;
+    margin: 13px 0 14px;
+  }
+  #br-crossroads .reel .field .words p {
+    max-width: 395px;
+    font-size: 19px;
+    text-wrap: balance;
+    line-height: 1.3;
+  }
+  #br-crossroads .reel .overline {
+    gap: 10px;
+    letter-spacing: 0.15em;
+  }
+  #br-crossroads .reel .field .paths {
+    justify-content: center;
+    gap: 18px;
+    margin-top: 17px;
+  }
+  #br-crossroads .reel .field .brs-link {
+    font-size: 14px;
+  }
+  #br-crossroads .fact-location,
+  #br-crossroads .facts {
+    margin-top: 18px;
+    justify-content: center;
+  }
+  #br-crossroads .selector {
+    gap: 0;
+    padding: 0 1.5% 8px;
+  }
+  #br-crossroads .selector button {
+    flex: 1;
+    padding: 17px 0 9px;
+    gap: 7px;
+    flex-direction: column;
+    font-size: 13px;
+  }
+  #br-crossroads .subpage.reading {
+    padding-top: 0;
+  }
+  #br-crossroads .subpage h2 {
+    font-size: clamp(26px, 7.7cqw, 33px);
+    margin: 14px 0;
+  }
+  #br-crossroads .leaf {
+    padding-inline: 6%;
+  }
+  #br-crossroads .catalogue {
+    grid-template-columns: 1fr;
+    min-height: 335px;
+    margin-top: 11px;
+  }
+  #br-crossroads .catalogue button {
+    min-height: 67px;
+    gap: 15px;
+  }
+  #br-crossroads .filters {
+    gap: 16px;
+  }
+  #br-crossroads .filters button {
+    font-size: 14px;
+    padding: 0;
+  }
+  #br-crossroads .chart-body {
+    grid-template-columns: 100%;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  #br-crossroads .chart-body figure {
+    max-width: 319px;
+    height: 202px;
+    margin: 0 auto;
+  }
+  #br-crossroads .chart-body h2 {
+    margin: 12px 0 6px;
+    font-size: 26px;
+  }
+  #br-crossroads .chart-body .brs-link {
+    margin-top: 8px;
+  }
+  #br-crossroads .charts .filters {
+    gap: 23px;
+  }
+}
+@container brn (max-width:370px) {
+  #br-crossroads .reel .field .brs-link {
+    font-size: 13px;
+    gap: 5px;
+  }
+  #br-crossroads .reel .field .paths {
+    gap: 12px;
+  }
+  #br-crossroads .reel .field .words p {
+    font-size: 18px;
+  }
+  #br-crossroads .selector button {
+    font-size: 12px;
+  }
+  #br-crossroads .filters {
+    gap: 11px;
+  }
+  #br-crossroads .filters button {
+    font-size: 13px;
+  }
+  #br-crossroads .choices button {
+    font-size: 15px;
+  }
+  #br-crossroads .leaf .overline {
+    letter-spacing: 0.135em;
+  }
+  #br-crossroads .leaf .paths {
+    gap: 12px;
+  }
+}
