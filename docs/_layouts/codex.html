@@ -37,12 +37,12 @@
     nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text-underline-offset: .4rem; color: var(--light) }
     [hidden] { display: none !important }
     .hero { position: relative; margin: 0; isolation: isolate; overflow: hidden; color: #fff5d9; background: var(--deep) }
-    .hero img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: center 50%; max-height: 42rem }
-    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 46%,rgba(5,35,39,.33) 64%,rgba(5,35,39,.91) 100%) }
-    .title { position: absolute; z-index: 1; inset: auto 0 clamp(1rem,2.1vw,2.5rem); text-align: center; text-shadow: 0 2px 12px #09282d }
-    h1 { margin: 0; font: normal clamp(2rem,6.65vw,7.9rem)/1.07 var(--book); text-transform: uppercase; letter-spacing: .092em; padding-left: .092em }
+    .hero img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: 1% 50%; max-height: 42rem }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 54%,rgba(5,35,39,.22) 66%,rgba(5,35,39,.91) 100%) }
+    .title { position: absolute; z-index: 1; inset: auto 0 clamp(.5rem,1vw,1.3rem); text-align: center; text-shadow: 0 2px 12px #09282d }
+    h1 { margin: 0; font: normal clamp(2rem,5.65vw,7.1rem)/1.07 var(--book); text-transform: uppercase; letter-spacing: .092em; padding-left: .092em }
     .edition, .chapter, .folio { font: 600 .72rem/1.55 var(--ui); letter-spacing: .2em; text-transform: uppercase }
-    .edition { margin-top: .5rem; display: flex; gap: .85rem; align-items: center; justify-content: center; color: #ffe3b2 }
+    .edition { margin-top: clamp(.2rem,.38vw,.5rem); display: flex; gap: .85rem; align-items: center; justify-content: center; color: #ffe3b2 }
     .edition::before, .edition::after { content: ""; display: block; height: 1px; background: currentColor; width: 3.2rem; opacity: .8 }
     .edition i { display: inline-block; width: 5px; height: 5px; background: currentColor; transform: rotate(45deg) }
     article { max-width: 48rem; margin: auto; padding: 0 1.7rem 5.2rem; font-size: clamp(1.12rem,1.4vw,1.28rem); line-height: 1.65 }
@@ -69,8 +69,8 @@
     .folio { color: var(--light); letter-spacing: .14em }
     footer a { gap: .7rem }
     @media (max-width: 860px) {
-      .hero img { aspect-ratio: 2.45; object-position: 44% 50% }
-      h1 { font-size: 8vw }
+      .hero img { aspect-ratio: 2.45 }
+      h1 { font-size: 6.65vw }
       .bar .row { min-height: 3.8rem }
       .chapter { padding: 2rem 0 1.4rem }
     }
@@ -81,12 +81,12 @@
       nav { gap: 1rem; font-size: .84rem }
       nav button { justify-content: center; min-width: 2.75rem; margin-inline: -.65rem }
       nav button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-      .hero img { aspect-ratio: 1.95; object-position: 42% 50% }
-      h1 { font-size: 9.5vw; letter-spacing: .065em }
-      .edition { font-size: .625rem; gap: .6rem; letter-spacing: .15em; margin-top: .33rem }
+      .hero img { aspect-ratio: 1.95 }
+      h1 { font-size: 8.35vw; letter-spacing: .065em }
+      .edition { font-size: .625rem; gap: .6rem; letter-spacing: .15em; margin-top: .8vw }
       .edition::before, .edition::after { width: 1.8rem }
-      .title { bottom: .88rem }
-      .hero::after { background: linear-gradient(transparent 41%,rgba(5,35,39,.6) 72%,rgba(5,35,39,.95)) }
+      .title { bottom: 1.55vw }
+      .hero::after { background: linear-gradient(transparent 52%,rgba(5,35,39,.4) 72%,rgba(5,35,39,.95)) }
       article { padding: 0 1.4rem 3.1rem }
       .folio { max-width: 60%; letter-spacing: .09em; font-size: .65rem }
       footer a { font-size: .82rem; gap: .4rem }
@@ -151,7 +151,7 @@
   </header>
   <main>
     <div class="hero">
-      <img src="assets/deli-tores.webp" width="2172" height="724" alt="A traveler looks across a river valley toward the dunes beyond the southern gap in the Broken Ring Mountains." fetchpriority="high">
+      <img src="assets/pine-river.webp" width="2172" height="724" alt="A sunlit trail follows a river through the pines toward the peaks of the Broken Ring Mountains." fetchpriority="high">
       <div class="title">
         <h1 lang="en">{{ page.title | escape }}</h1>
         <div class="edition">World Guide <i aria-hidden="true"></i> <span lang="en">{{ page.edition | escape }}</span></div>
