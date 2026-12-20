@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="{{ page.lang | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e3439">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title | escape }} · Világkalauz</title>
+  <style>
+    :root {
+      --ink: #163539; --deep: #0c3035; --paper: #f9f4e7; --line: #cabb9d;
+      --brass: #865221; --light: #f3d09a;
+      --book: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Times New Roman", serif;
+      --ui: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box }
+    html { scroll-padding-top: 1.5rem }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.6 var(--book) }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px }
+    button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+    ::selection { background: #e6ca8f; color: #0e3338 }
+    svg { display: block; flex-shrink: 0 }
+    .skip { position: absolute; top: -10rem; left: 1rem; padding: .6rem 1rem; background: white; z-index: 3 }
+    .skip:focus { top: .5rem }
+    .bar, footer { background: var(--deep); color: var(--paper); font: 500 .9rem/1.4 var(--ui) }
+    .row { max-width: 90rem; margin-inline: auto; display: flex; padding-inline: clamp(1.25rem,5vw,5rem); align-items: center; justify-content: space-between; gap: 1rem }
+    .bar { border-bottom: 1px solid #d5b87c }
+    .bar .row { min-height: 4.2rem }
+    .brand, nav, nav button, footer a { display: flex; align-items: center }
+    .brand { font: 600 .85rem/1 var(--ui); letter-spacing: .16em; white-space: nowrap; gap: .75rem }
+    .brand svg { width: 3.25rem; color: var(--light) }
+    .brand b { font-weight: inherit; color: var(--light) }
+    nav { gap: clamp(1rem,3vw,2.6rem) }
+    nav a, nav button, footer a { padding-block: .8rem }
+    nav button { gap: .6rem; color: var(--light) }
+    nav a:hover, nav button:hover, footer a:hover { text-decoration: underline; text-underline-offset: .4rem; color: var(--light) }
+    [hidden] { display: none !important }
+    .hero { position: relative; margin: 0; isolation: isolate; overflow: hidden; color: #fff5d9; background: var(--deep) }
+    .hero img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; object-position: center 50%; max-height: 42rem }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 46%,rgba(5,35,39,.33) 64%,rgba(5,35,39,.91) 100%) }
+    .title { position: absolute; z-index: 1; inset: auto 0 clamp(1rem,2.1vw,2.5rem); text-align: center; text-shadow: 0 2px 12px #09282d }
+    h1 { margin: 0; font: normal clamp(2rem,6.65vw,7.9rem)/1.07 var(--book); text-transform: uppercase; letter-spacing: .092em; padding-left: .092em }
+    .edition, .chapter, .folio { font: 600 .72rem/1.55 var(--ui); letter-spacing: .2em; text-transform: uppercase }
+    .edition { margin-top: .5rem; display: flex; gap: .85rem; align-items: center; justify-content: center; color: #ffe3b2 }
+    .edition::before, .edition::after { content: ""; display: block; height: 1px; background: currentColor; width: 3.2rem; opacity: .8 }
+    .edition i { display: inline-block; width: 5px; height: 5px; background: currentColor; transform: rotate(45deg) }
+    article { max-width: 48rem; margin: auto; padding: 0 1.7rem 5.2rem; font-size: clamp(1.12rem,1.4vw,1.28rem); line-height: 1.65 }
+    .chapter { display: flex; align-items: center; justify-content: center; color: var(--brass); gap: 1.15rem; padding: 2.85rem 0 1.65rem; margin: 0; text-align: center }
+    .chapter::before, .chapter::after { content: ""; width: 3.8rem; height: 1px; background: var(--line) }
+    p { margin: 0 0 1.05em; text-wrap: pretty; orphans: 3; widows: 3 }
+    blockquote { margin: 0; font-size: clamp(1.24rem,1.64vw,1.48rem); line-height: 1.55 }
+    blockquote p { margin-bottom: .83em }
+    blockquote p:first-child::first-letter { float: left; font: 3.27em/.83 var(--book); color: var(--brass); margin: .075em .105em 0 0 }
+    blockquote p em { color: var(--brass); font-size: 1.15em }
+    article > h2:not(.chapter) { font: 500 clamp(2rem,3.8vw,3rem)/1.16 var(--book); margin: 1.6em 0 .7em; text-align: center }
+    article > h2:not(.chapter)::before { content: ""; display: block; width: 100%; height: 1px; margin-bottom: 1.15em; background: linear-gradient(90deg, transparent, var(--line) 28% 72%, transparent) }
+    h3 { margin: 0; padding-top: 1.2rem; border-top: 1px solid var(--line); font: 500 1.5rem/1.2 var(--book) }
+    h3:first-of-type { margin-top: 2.15rem }
+    h3 > button { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; padding-bottom: 1.2rem }
+    h3 > button:hover { color: var(--brass) }
+    h3 > button::after { content: "+"; color: var(--brass); font: normal 1.6rem/1 var(--book) }
+    h3 > button[aria-expanded=true]::after { content: "−" }
+    h3 + p { font-size: .96em; margin-bottom: 1.4em }
+    h3:last-of-type + p { margin-bottom: 0 }
+    article::after { content: ""; height: 1px; display: block; background: var(--line) }
+    article > h3:last-of-type + p:not([hidden]) { padding-bottom: 1.4em }
+    footer .row { min-height: 5.4rem }
+    .folio { color: var(--light); letter-spacing: .14em }
+    footer a { gap: .7rem }
+    @media (max-width: 860px) {
+      .hero img { aspect-ratio: 2.45; object-position: 44% 50% }
+      h1 { font-size: 8vw }
+      .bar .row { min-height: 3.8rem }
+      .chapter { padding: 2rem 0 1.4rem }
+    }
+    @media (max-width: 640px) {
+      .row { gap: .65rem; padding-inline: 1rem }
+      .brand { font-size: .72rem; gap: .5rem; letter-spacing: .1em }
+      .brand svg { width: 2.35rem }
+      nav { gap: 1rem; font-size: .84rem }
+      nav button { justify-content: center; min-width: 2.75rem; margin-inline: -.65rem }
+      nav button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+      .hero img { aspect-ratio: 1.95; object-position: 42% 50% }
+      h1 { font-size: 9.5vw; letter-spacing: .065em }
+      .edition { font-size: .625rem; gap: .6rem; letter-spacing: .15em; margin-top: .33rem }
+      .edition::before, .edition::after { width: 1.8rem }
+      .title { bottom: .88rem }
+      .hero::after { background: linear-gradient(transparent 41%,rgba(5,35,39,.6) 72%,rgba(5,35,39,.95)) }
+      article { padding: 0 1.4rem 3.1rem }
+      .folio { max-width: 60%; letter-spacing: .09em; font-size: .65rem }
+      footer a { font-size: .82rem; gap: .4rem }
+    }
+    @media (max-width: 420px) {
+      .brand span { display: none }
+      nav { gap: 1.2rem }
+      .hero img { aspect-ratio: 1.85 }
+      .chapter { padding-top: 1.7rem }
+      article { padding-inline: 1.15rem }
+    }
+    @media (prefers-reduced-motion:no-preference) { html { scroll-behavior: smooth } }
+    @page { size: A4; margin: 16mm 19mm }
+    @media print {
+      html, body { color: #162e31; background: white; scroll-behavior: auto }
+      .bar, .skip, footer a, .hero::after, h3 > button::after, article::after { display: none }
+      .hero { background: white; color: var(--ink) }
+      .hero img { width: 100%; height: auto; aspect-ratio: 3 / 1 }
+      .title { position: static; text-shadow: none; padding-top: 7mm }
+      h1 { font-size: 34pt }
+      .edition { color: var(--brass); font-size: 9pt }
+      .chapter { padding: 9mm 0 6mm; font-size: 9pt }
+      article { max-width: none; font-size: 12pt; line-height: 1.43; padding: 0 }
+      blockquote { font-size: 14pt; line-height: 1.48; max-width: 154mm; margin-inline: auto }
+      blockquote p { margin-bottom: .77em }
+      article > h2:not(.chapter) { break-before: page; margin: 0 0 7mm; font-size: 25pt }
+      article > h2:not(.chapter)::before { display: none }
+      h3, h3:first-of-type { font-size: 15pt; padding: 3mm 0 1mm; margin: 0; break-after: avoid }
+      h3 > button { display: block; padding: 0 }
+      article > h3 + p[hidden], article > h3 + p { display: block !important; margin: 0 0 2.5mm; break-inside: avoid }
+      article > h3:last-of-type + p:not([hidden]) { padding-bottom: 0 }
+      footer { color: var(--brass); background: white }
+      footer .row { padding: 0; min-height: 0; margin-top: 8mm }
+      .folio { font-size: 8pt; color: inherit }
+    }
+  </style>
+</head>
+<body id="fel">
+  <a class="skip" href="#nyitany">Ugrás a szöveghez</a>
+  <header class="bar">
+    <div class="row">
+      <a class="brand" href="#fel" aria-label="Gradient19 · Broken Ring főoldal">
+        <svg aria-hidden="true" viewBox="0 0 58 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M2 28 17 10l4 4L28 3l8 13 5-7 15 19M9 28h15l4-9 5 9h16M14 22l7-8m15 2 6 7M24 10l4 3 3-4M2 32h54"/>
+        </svg>
+        <span>GRADIENT<b>/19</b></span>
+      </a>
+      <nav aria-label="Tartalom">
+        <a href="#nyitany">Nyitány</a>
+        <a href="#az-ismert-vilag">Az ismert világ</a>
+        <button id="nyomtatas" type="button" aria-label="Nyomtatás vagy mentés PDF-ként" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+            <path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h2"/>
+          </svg>
+          <span>Nyomtatás</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="hero">
+      <img src="assets/deli-tores.webp" width="2172" height="724" alt="Egy vándor nézi a Tört-hegység déli nyílását. A folyóvölgyön túl, a sziklák között homokdűnék látszanak." fetchpriority="high">
+      <div class="title">
+        <h1 lang="en">{{ page.title | escape }}</h1>
+        <div class="edition">Világkalauz <i aria-hidden="true"></i> <span lang="en">{{ page.edition | escape }}</span></div>
+      </div>
+    </div>
+    <article aria-label="A Broken Ring világa">
+      <h2 class="chapter" id="nyitany">Nyitány</h2>
+      {{ content }}
+    </article>
+  </main>
+  <footer>
+    <div class="row">
+      <span class="folio">Broken Ring &nbsp;·&nbsp; {{ page.catalogue | escape }}</span>
+      <a href="#fel">Vissza az elejére <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <script>
+    const printButton = document.getElementById('nyomtatas');
+    printButton.hidden = false;
+    printButton.addEventListener('click', () => window.print());
+
+    // The full text stays available in print and when scripts are disabled.
+    const areas = [];
+    document.querySelectorAll('article > h3').forEach((heading, i) => {
+      const copy = heading.nextElementSibling;
+      if (!copy || copy.tagName !== 'P') return;
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = heading.textContent;
+      heading.id = button.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g,'-');
+      copy.id = heading.id + '-leiras';
+      button.setAttribute('aria-controls', copy.id);
+      heading.replaceChildren(button);
+      function show(open) {
+        copy.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+      }
+      button.addEventListener('click', () => show(copy.hidden));
+      show(i === 0 || location.hash === '#' + heading.id);
+      areas.push({heading, show});
+    });
+    window.addEventListener('hashchange', () => {
+      const area = areas.find(item => '#' + item.heading.id === location.hash);
+      if (area) area.show(true);
+    });
+  </script>
+</body>
+</html>
