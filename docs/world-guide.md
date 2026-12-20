@@ -19,6 +19,10 @@ description: Explore the lands within the Broken Ring Mountains, from the forest
 >
 > Beyond the gap, sand stretches as far as the eye can see. And if you believe the travelers coming up from the south, yesterday the sand began a little farther away.
 
+<figure class="chapter-plate">
+  <img src="assets/southern-wastes.webp" width="960" height="480" loading="lazy" decoding="async" alt="A narrow stream dwindles among the dunes. Footprints lead south through the mountain pass." />
+</figure>
+
 <h2 id="the-known-realm">The Known Realm</h2>
 
 The **Broken Ring Mountains** encircle the northern ice fields, the forests of the west, and the broad plain at the heart of the realm. The range takes its name from a wide gap in the south, where the peaks give way to desert.
