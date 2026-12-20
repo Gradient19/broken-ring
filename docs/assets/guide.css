@@ -82,39 +82,88 @@ article .chapter {
 }
 blockquote {
   margin: 0;
-  font-size: clamp(21px, 1.8vw, 25px);
-  line-height: 1.48;
+  font-size: clamp(20px, 2.25vw, 23px);
+  line-height: 1.4;
 }
+blockquote p {
+  margin-bottom: 0.76em;
+}
+/* The opening sentence stands alone. Keep the initial on its baseline. */
 blockquote p:first-child::first-letter {
-  float: left;
   color: var(--gold);
-  font: 500 3.1em/0.88 var(--display);
-  margin: 0.055em 0.105em -0.045em -0.03em;
+  font: 500 1.42em/1 var(--display);
+  margin-right: 0.025em;
 }
 blockquote em {
   color: var(--gold);
+}
+blockquote p:last-child {
   font-size: 1.19em;
+  line-height: 1.22;
+  text-wrap: balance;
+  text-align: center;
+  padding-top: 0.25em;
+  margin-bottom: 0;
 }
 article strong {
   font-weight: inherit;
   color: var(--gold);
 }
-/* A short illustrated transition from the prologue to the regions. */
+/* Keep the whole threshold visible, including the sand along its lower edge. */
 .chapter-plate {
   position: relative;
   left: 50%;
   transform: translateX(-50%);
-  width: min(98vw, 960px);
-  margin: 1.5em 0 1.45em;
-  mask-image: linear-gradient(to right, transparent, #000 15% 85%, transparent);
+  width: min(98vw, 1000px);
+  margin: clamp(16px, 2.3vw, 23px) 0 0;
+  mask-image: linear-gradient(to right, transparent, #000c 3%, #000 9% 92%, #000c 97%, transparent);
 }
 .chapter-plate img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2.33;
-  object-fit: cover;
-  mask-image: linear-gradient(transparent, #000 22% 76%, transparent);
+  mask-image: linear-gradient(transparent, #0007 3%, #000 10% 93%, #000b 97%, transparent);
+}
+.region-plate {
+  display: block;
+  height: auto;
+  width: 100%;
+  margin-top: 0.85em;
+  mask-image: linear-gradient(transparent, #000 17% 83%, transparent),
+    linear-gradient(to right, transparent, #000 10% 90%, transparent);
+  mask-composite: intersect;
+}
+.compass-rule {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 clamp(38px, 5vw, 58px);
+}
+.compass-rule::before,
+.compass-rule::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #d1af76ad);
+}
+.compass-rule::after {
+  transform: rotate(180deg);
+}
+.compass-rule span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border: 1px solid #e8ba6e77;
+  border-radius: 50%;
+}
+.compass-rule i {
+  position: absolute;
+  width: 27px;
+  height: 30px;
+  background: repeating-conic-gradient(#e9c384 0 45deg, #b68949 45deg 90deg);
+  clip-path: polygon(50% 0,56% 35%,75% 25%,66% 43%,100% 50%,66% 57%,75% 75%,56% 65%,50% 100%,44% 65%,25% 75%,34% 57%,0 50%,34% 43%,25% 25%,44% 35%);
 }
 article h3 {
   margin: 0;
@@ -198,9 +247,6 @@ footer {
   h1 {
     font-size: 9.1vw;
   }
-  .chapter-plate {
-    width: 95vw;
-  }
 }
 @media (max-width: 590px) {
   .bar {
@@ -245,14 +291,10 @@ footer {
     gap: 14px;
   }
   blockquote {
-    font-size: 20px;
+    font-size: 19px;
   }
-  .chapter-plate {
-    margin-block: 1.1em 1.5em;
-    mask-image: linear-gradient(to right, transparent, #000 7% 93%, transparent);
-  }
-  .chapter-plate img {
-    aspect-ratio: 2;
+  .compass-rule {
+    margin-top: 14px;
   }
   article h3:has(button) + p {
     padding-left: 0;
@@ -295,7 +337,8 @@ footer {
   .skip,
   .plate::after,
   .panorama::after,
-  .chapter-plate,
+  .region-plate,
+  .compass-rule,
   .chapter:before,
   .chapter:after,
   article h3 button::after,
@@ -346,11 +389,23 @@ footer {
   blockquote {
     max-width: 153mm;
     margin-inline: auto;
-    font-size: 14.5pt;
-    line-height: 1.48;
+    font-size: 13.5pt;
+    line-height: 1.35;
   }
   blockquote p {
-    margin-bottom: 0.85em;
+    margin-bottom: 0.65em;
+  }
+  .chapter-plate,
+  .chapter-plate img {
+    position: static;
+    transform: none;
+    mask-image: none;
+    width: 100%;
+  }
+  .chapter-plate {
+    max-width: 153mm;
+    margin: 5mm auto 0;
+    break-inside: avoid;
   }
   blockquote p:first-child::first-letter,
   blockquote em,

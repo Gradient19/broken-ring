@@ -7,21 +7,23 @@ edition: Free Edition
 description: Explore the lands within the Broken Ring Mountains, from the forests of Westwatch to the shores of the Vestrielle Sea and the shifting sands of the Southern Wastes.
 ---
 
-> Ask a woodcutter from Westwatch to draw you a map of the known world. Chances are they’ll start with the forest.
+> Everyone has a story about what lies beyond the Ring.
 >
-> Ask a sailor from Frostharbor for the same favor, and the first line on the page will be the coast.
+> Some speak of kingdoms older than the mountains themselves. Others tell of vast, uncharted lands, untouched by mortal hands. Some believe the world ends where the mountains meet the sky.
 >
-> Lay the maps side by side and you might wonder whether they show the same world. Then trace the mountains with your finger.
+> Over the centuries, countless souls have braved the unforgiving peaks of the Ring in search of an answer.
 >
-> On either map, they’ll lead you in a great arc, almost all the way back to where you began.
+> *None are known to have returned.*
 >
-> *In the south, the ring breaks.*
+> In the far south, the mountains part at a place known as Devil’s Pass.
 >
-> Beyond the gap, sand stretches as far as the eye can see. And if you believe the travelers coming up from the south, yesterday the sand began a little farther away.
+> *And all this time, the answer has been drifting in, grain&nbsp;by&nbsp;grain.*
 
 <figure class="chapter-plate">
-  <img src="assets/southern-wastes.webp" width="960" height="480" loading="lazy" decoding="async" alt="A narrow stream dwindles among the dunes. Footprints lead south through the mountain pass." />
+  <img src="assets/grain-by-grain.webp" width="2048" height="682" loading="lazy" decoding="async" alt="Beyond a farmhouse doorway, green fields give way to dunes. Sand has drifted over the threshold and gathered around an overturned jug." />
 </figure>
+
+<div class="compass-rule" aria-hidden="true"><span><i></i></span></div>
 
 <h2 id="the-known-realm">The Known Realm</h2>
 
@@ -48,3 +50,4 @@ Beyond the eastern marshes lies the Vestrielle Sea. From the shore, the horizon 
 ### The South
 
 The desert beyond the gap in the mountains is known as the Southern Wastes. Travelers returning from the south say the sands are advancing, though their accounts differ on how fast.
+<img class="region-plate" src="assets/southern-wastes.webp" width="960" height="480" loading="lazy" decoding="async" alt="A narrow stream dwindles among the dunes. Footprints lead south through the mountain pass." />
