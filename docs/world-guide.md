@@ -19,13 +19,12 @@ description: Explore the lands within the Broken Ring Mountains, from the forest
 >
 > *And all this time, the answer has been drifting in, grain&nbsp;by&nbsp;grain.*
 
-<figure class="chapter-plate">
+<div class="chapter-plate">
   <img src="assets/grain-by-grain.webp" width="2048" height="682" loading="lazy" decoding="async" alt="Beyond a farmhouse doorway, green fields give way to dunes. Sand has drifted over the threshold and gathered around an overturned jug." />
-</figure>
+  <h2 id="the-known-realm"><span class="banner-title"><b>T</b>he <b>K</b>nown <b>R</b>ealm</span></h2>
+</div>
 
 <div class="compass-rule" aria-hidden="true"><span><i></i></span></div>
-
-<h2 id="the-known-realm">The Known Realm</h2>
 
 The **Broken Ring Mountains** encircle the northern ice fields, the forests of the west, and the broad plain at the heart of the realm. The range takes its name from a wide gap in the south, where the peaks give way to desert.
 
@@ -47,7 +46,9 @@ Fertile river valleys cross the central plain. Where the rivers meet, the capita
 
 Beyond the eastern marshes lies the Vestrielle Sea. From the shore, the horizon to the east is an unbroken line of open water.
 
-### The South
+<h3 class="region-banner" id="the-south" data-open="true">
+  <img src="assets/southern-wastes.webp" width="960" height="480" loading="lazy" decoding="async" alt="" />
+  <span class="banner-title"><b>T</b>he <b>S</b>outh</span>
+</h3>
 
-The desert beyond the gap in the mountains is known as the Southern Wastes. Travelers returning from the south say the sands are advancing, though their accounts differ on how fast.
-<img class="region-plate" src="assets/southern-wastes.webp" width="960" height="480" loading="lazy" decoding="async" alt="A narrow stream dwindles among the dunes. Footprints lead south through the mountain pass." />
+The desert beyond the gap in the mountains is known as the **Southern Wastes**. Travelers returning from the south say the sands are advancing, though their accounts differ on how fast.

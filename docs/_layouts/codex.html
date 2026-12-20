@@ -11,7 +11,7 @@
   <meta property="og:image" content="{{ '/assets/pine-river.webp' | absolute_url }}">
   <link rel="preload" href="assets/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/home.css">
-  <link rel="stylesheet" href="assets/guide.css">
+  <link rel="stylesheet" href="assets/guide.css?v={{ site.github.build_revision }}">
 </head>
 <body id="top">
   <a class="skip" href="#prologue">Skip to content</a>
@@ -67,19 +67,19 @@
       if (!copy || copy.tagName !== 'P') return;
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = heading.textContent;
-      heading.id = button.textContent.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g,'-');
+      button.append(...heading.childNodes);
+      heading.id ||= button.textContent.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g,'-');
       copy.id = heading.id + '-description';
       button.setAttribute('aria-controls', copy.id);
       const symbol = document.getElementById('icon-' + heading.id);
-      if (symbol) button.prepend(symbol.content.cloneNode(true));
+      if (symbol && !button.querySelector('img')) button.prepend(symbol.content.cloneNode(true));
       heading.replaceChildren(button);
       function show(open) {
         copy.hidden = !open;
         button.setAttribute('aria-expanded', String(open));
       }
       button.addEventListener('click', () => show(copy.hidden));
-      show(i === 0 || location.hash === '#' + heading.id);
+      show(i === 0 || heading.dataset.open === 'true' || location.hash === '#' + heading.id);
       areas.push({heading, show});
     });
     // Keep bookmarks from the original Hungarian edition working.

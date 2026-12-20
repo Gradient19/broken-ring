@@ -109,35 +109,24 @@ article strong {
   font-weight: inherit;
   color: var(--gold);
 }
-/* Keep the whole threshold visible, including the sand along its lower edge. */
-.chapter-plate {
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(98vw, 1000px);
-  margin: clamp(16px, 2.3vw, 23px) 0 0;
-  mask-image: linear-gradient(to right, transparent, #000c 3%, #000 9% 92%, #000c 97%, transparent);
-}
+/* The prologue's final illustration also opens the next chapter. */
 .chapter-plate img {
   display: block;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(transparent, #0007 3%, #000 10% 93%, #000b 97%, transparent);
 }
-.region-plate {
-  display: block;
-  height: auto;
-  width: 100%;
-  margin-top: 0.85em;
-  mask-image: linear-gradient(transparent, #000 17% 83%, transparent),
-    linear-gradient(to right, transparent, #000 10% 90%, transparent);
-  mask-composite: intersect;
+.banner-title b {
+  font-weight: inherit;
+  font-size: 1.12em;
+  line-height: 1;
 }
 .compass-rule {
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: 18px 0 clamp(38px, 5vw, 58px);
+  width: clamp(153px, 49vw, 440px);
+  margin: clamp(8px, 1.4vw, 14px) auto clamp(16px, 2.55vw, 28px);
+  height: 22px;
 }
 .compass-rule::before,
 .compass-rule::after {
@@ -153,15 +142,15 @@ article strong {
   position: relative;
   display: grid;
   place-items: center;
-  width: 19px;
-  height: 19px;
+  width: 15px;
+  height: 15px;
   border: 1px solid #e8ba6e77;
   border-radius: 50%;
 }
 .compass-rule i {
   position: absolute;
-  width: 27px;
-  height: 30px;
+  width: 22px;
+  height: 25px;
   background: repeating-conic-gradient(#e9c384 0 45deg, #b68949 45deg 90deg);
   clip-path: polygon(50% 0,56% 35%,75% 25%,66% 43%,100% 50%,66% 57%,75% 75%,56% 65%,50% 100%,44% 65%,25% 75%,34% 57%,0 50%,34% 43%,25% 25%,44% 35%);
 }
@@ -293,9 +282,6 @@ footer {
   blockquote {
     font-size: 19px;
   }
-  .compass-rule {
-    margin-top: 14px;
-  }
   article h3:has(button) + p {
     padding-left: 0;
   }
@@ -319,6 +305,129 @@ footer {
     gap: 8px;
   }
 }
+@media screen {
+  .chapter-plate,
+  article .region-banner {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(98vw, 1000px);
+    margin: clamp(16px, 2.3vw, 23px) 0 0;
+  }
+  .banner-title {
+    position: relative;
+    color: #ffe8b5;
+    filter: drop-shadow(0 2px 3px #010817d6);
+  }
+  @supports (background-clip: text) {
+    .banner-title {
+      background: linear-gradient(#fff9df 19%, #ffe8b6 53%, #d19a58 92%);
+      background-clip: text;
+      color: transparent;
+    }
+  }
+  .chapter-plate {
+    padding-bottom: clamp(9px, 1.4vw, 14px);
+  }
+  .chapter-plate img {
+    mask-image: linear-gradient(transparent, #000 10% 72%, transparent),
+      linear-gradient(to right, transparent, #000 7% 93%, transparent);
+    mask-composite: intersect;
+  }
+  /* Keep the closing line above the scene when following the chapter link. */
+  .chapter-plate h2 {
+    position: absolute;
+    inset: 0;
+    scroll-margin-top: clamp(1.8rem, 4.5vw, 2.5rem);
+    display: grid;
+    place-items: end center;
+    margin: 0;
+    padding-bottom: 0.17em;
+    font: 600 clamp(32px, 6.2vw, 62px) / 1.12 var(--display);
+    letter-spacing: 0.022em;
+  }
+  .chapter-plate h2::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 48%, #07162712 62%, #0716274a 73%, #071627bd 87%, var(--deep)),
+      radial-gradient(ellipse 42% 19% at 50% 91%, #051020a8, transparent);
+    mask-image: linear-gradient(#000 87%, transparent);
+  }
+  @media (max-width: 627px) {
+    .chapter-plate h2 {
+      scroll-margin-top: 3.25rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .chapter-plate {
+      padding-bottom: 18px;
+    }
+    .chapter-plate h2 {
+      font-size: 7.35vw;
+      padding-bottom: 0.14em;
+    }
+  }
+  /* The entire landscape toggles the regional description. */
+  article .region-banner {
+    border: 0;
+    padding: 0;
+    font: 500 clamp(23px, 4.3vw, 38px) / 1.2 var(--display);
+    letter-spacing: 0.032em;
+  }
+  .region-banner:not(:has(button)),
+  .region-banner button {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: clamp(110px, 20vw, 182px);
+    padding: 0 0 0.11em;
+  }
+  .region-banner img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 53%;
+    mask-image: linear-gradient(transparent, #000 25% 60%, transparent),
+      linear-gradient(to right, transparent, #000 13% 87%, transparent);
+    mask-composite: intersect;
+  }
+  .region-banner:not(:has(button))::before,
+  .region-banner button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 46%, #0716273b 61%, #071627d9 93%, transparent);
+  }
+  .region-banner button::after {
+    position: absolute;
+    right: max(7%, (100% - 702px) / 2);
+    bottom: 0.55em;
+    margin: 0;
+    color: var(--gold);
+    filter: drop-shadow(0 1px 2px var(--deep));
+  }
+  .region-banner button:focus-visible {
+    outline-offset: -3px;
+  }
+  .region-banner button:hover .banner-title {
+    filter: drop-shadow(0 2px 3px #010817d6) brightness(1.13);
+  }
+  article .region-banner + p {
+    margin-top: clamp(12px, 1.8vw, 20px);
+    padding: 0;
+  }
+}
+@media (forced-colors: active) {
+  .banner-title {
+    background: Canvas;
+    color: CanvasText;
+    filter: none;
+  }
+}
 @page {
   size: A4;
   margin: 16mm 19mm;
@@ -337,7 +446,7 @@ footer {
   .skip,
   .plate::after,
   .panorama::after,
-  .region-plate,
+  .region-banner img,
   .compass-rule,
   .chapter:before,
   .chapter:after,
@@ -395,14 +504,10 @@ footer {
   blockquote p {
     margin-bottom: 0.65em;
   }
-  .chapter-plate,
-  .chapter-plate img {
-    position: static;
-    transform: none;
-    mask-image: none;
-    width: 100%;
-  }
   .chapter-plate {
+    display: contents;
+  }
+  .chapter-plate img {
     max-width: 153mm;
     margin: 5mm auto 0;
     break-inside: avoid;
@@ -412,7 +517,7 @@ footer {
   article strong {
     color: #80501f;
   }
-  article > h2:not(.chapter) {
+  article h2:not(.chapter) {
     break-before: page;
     color: inherit;
     font-size: 25pt;
