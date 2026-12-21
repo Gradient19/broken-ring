@@ -527,6 +527,7 @@
         id === "regionNorth" ? "Dwarven mountains trade fishing" : null,
         id === "regionWest" ? "Lorienvale Crimson Forest elves elven Trythium crimsonwood Red Fleet timber woodcutters" : null,
         id === "regionHeartlands" ? "Elenvale Elyria Eastrach River Wonderhills gnomes Hillkin Eastern Burrowlands Royal Palace Grand Cathedral of the Eternal Light Spire of Measured Magic canals" : null,
+        id === "regionEast" ? "Eastern Burrowlands Hillkin Harvest’s End Harvest's End Mariselle Red Fleet fishing harbour royal expedition purple line last gull" : null,
         id === "adventure" ? "Westwatch Prologue Marwen Tobias Beck archery contest" : null,
       ].join(" ");
       return { id, score: name.toLowerCase().includes(term) ? 0 : text.toLowerCase().includes(term) ? 1 : 2 };

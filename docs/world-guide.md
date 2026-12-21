@@ -92,7 +92,25 @@ They say all roads in Elenvale lead to Elyria.
 
 ### The East
 
-Beyond the eastern marshes lies the Vestrielle Sea. From the shore, the horizon to the east is an unbroken line of open water.
+Should a Hillkin family invite you in for supper, the potatoes on your plate may well have grown directly above your head.
+
+Across the **Eastern Burrowlands**, the Hillkin dig their homes into the very hills they farm. For generations, they have shared their harvests with neighbouring human settlements in exchange for protection against gnoll raids. Each year, the two peoples gather for **Harvest’s End**, celebrating their old alliance with feasts, games and songs in a tongue few still understand.
+
+Farther east, the farmland gives way to sandy beaches, rocky cliffs and fishing villages along the coast.
+
+In the harbour of **Mariselle**, the trees of Westwatch take to the sea.
+
+Here, in the largest port in the east, the sound of shipwrights’ hammers carries across the water. Small fishing boats lie in the shadow of the towering crimson hulls of the Crown’s **Red Fleet**.
+
+Look east across the **Vestrielle Sea** and, for once, no mountains break the horizon. Only a faint purple line where water meets sky.
+
+Centuries ago, a royal expedition set sail to chart what lay beyond. A memorial overlooking the docks still honours those who never returned.
+
+At dawn, hundreds of gulls trail the fishing boats out from shore. The farther the fishermen venture, the lighter their nets become. One by one, the gulls peel away.
+
+There is an old saying in Mariselle.
+
+*When the last gull turns back, so should you.*
 
 <h3 class="region-banner" id="the-south" data-open="true">
   <img src="assets/southern-wastes.webp" width="960" height="480" loading="lazy" decoding="async" alt="" />
