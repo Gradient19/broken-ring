@@ -72,7 +72,23 @@ Over supper, the woodcutters sometimes tell stories of the strange wooden houses
 
 ### The Heartlands
 
-Fertile river valleys cross the central plain. Where the rivers meet, the capital of the human kingdom stands beside twin lakes. Broad bridges link the city’s districts. Below them, boats carry passengers along a network of canals.
+On the road to Elyria, in the weeks before harvest, you can watch a ship sail through a field of wheat.
+
+The broad **Eastrach** winds through the fertile plains of **Elenvale**. In places, the riverbanks hide the hulls of passing vessels, leaving only their sails drifting above the golden grain.
+
+Across the Heartlands, farms and villages lie scattered among open pastures and woodlands thick with deer and boar. Some families work their own land, while others farm the estates of local lords.
+
+Humans make up the greater part of the population. To the north, the plains give way to the **Wonderhills**, home to the gnomes. Hillkin farmers and merchants from the Eastern Burrowlands are a familiar sight in the market towns.
+
+On market day, a farmer might bring a cartload of barley and a broken ploughshare into town. By the time the smith has finished his work, the barley may already be aboard a barge bound for the capital.
+
+At the narrows between the twin lakes stands **Elyria**, seat of the Crown and the greatest centre of trade within the Ring. Stone bridges stitch its northern and southern districts together across a chain of small islands. Beneath them, boats ply the canals of the old city.
+
+Even from miles away, you can make out the Royal Palace, the Grand Cathedral of the Eternal Light and the **Spire of Measured Magic** rising above the waters of the lake.
+
+They say all roads in Elenvale lead to Elyria.
+
+*If you’re in a hurry, take the river.*
 
 ### The East
 
