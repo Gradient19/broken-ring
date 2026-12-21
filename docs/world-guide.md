@@ -52,7 +52,23 @@ Despite the unforgiving cold, the great port of **Easthold** thrives even in the
 
 ### The West
 
-Many families around Westwatch make their living cutting timber. For many years, the woodcutters and the elves of the deep forest lived in peace. As logging crews push farther into the woods, disputes over where humans may fell trees have grown more frequent.
+Green leaves mark the lands of men, the old saying goes, and crimson leaves the lands of elves.
+
+The tree in the town square of **Westwatch** is crimson.
+
+Along the eastern fringes of **Lorienvale**, most of the crimson trees still standing are crooked. The straightest went east on wagons long ago. Follow the wagon ruts west and the scattered trees give way to groves, until a canopy of crimson closes overhead.
+
+For a season each year, a faint red light pulses beneath their bark after dusk. Some say the moon awakens it. Scholars of the Crown believe the trees owe their glow to traces of **Trythium**, washed down from the mountains by countless streams and drawn up through their roots over millennia.
+
+Most elves you encounter in the outer woods are solitary hunters, ranging far on foot. Farther west, you might walk beneath an entire elven settlement without ever knowing it was there.
+
+Humans came for the timber. Naturally resistant to both fire and magic, **crimsonwood** forms the hulls of the Crown’s **Red Fleet**. Guarded wagons carry the finest logs east. With each passing year, the cutting grounds push farther west.
+
+At the edge of the forest stands Westwatch, a small palisaded town whose lanterns have guided many a lost traveller to safety. Where gathering crimsonwood once meant long and perilous expeditions, a woodcutter here can fell a tree by noon and still be home for supper. Good pay for an honest day’s work.
+
+Over supper, the woodcutters sometimes tell stories of the strange wooden houses that came crashing down with the trees. Empty, they are always quick to add. Abandoned long ago.
+
+*Around the time Westwatch was built.*
 
 ### The Heartlands
 

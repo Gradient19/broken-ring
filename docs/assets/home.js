@@ -525,6 +525,7 @@
         detail,
         sites[id]?.[2],
         id === "regionNorth" ? "Dwarven mountains trade fishing" : null,
+        id === "regionWest" ? "Lorienvale Crimson Forest elves elven Trythium crimsonwood Red Fleet timber woodcutters" : null,
         id === "adventure" ? "Westwatch Prologue Marwen Tobias Beck archery contest" : null,
       ].join(" ");
       return { id, score: name.toLowerCase().includes(term) ? 0 : text.toLowerCase().includes(term) ? 1 : 2 };
