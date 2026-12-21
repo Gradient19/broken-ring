@@ -117,4 +117,20 @@ There is an old saying in Mariselle.
   <span class="banner-title"><b>T</b>he <b>S</b>outh</span>
 </h3>
 
-The desert beyond the gap in the mountains is known as the **Southern Wastes**. Travelers returning from the south say the sands are advancing, though their accounts differ on how fast.
+A map of **Elenvale** ages fastest along two edges.
+
+In the west, the woodcutters push deeper into elven lands. In the south, the desert pushes deeper into Elenvale.
+
+The older the map, the farther south its villages lie.
+
+Along the southern roads, stone bridges still span dry riverbeds. Children play in the dust beneath the same arches their grandparents once swam under. Each year, more families abandon their fields and head north.
+
+Where the Broken Ring Mountains part at **Devil’s Pass**, the sands of the **Southern Wastes** spill into the realm. On the eastern edge of the pass stands the **Castle of Sand**, an ancient dwarven fortress carved into the mountainside. Its halls have long stood empty, and much of the fortress lies buried beneath the dunes.
+
+Beyond the last settlements, the **Waste Watchers** patrol the frontier, tracking the creatures that wander out of the desert. Among those creatures are the **Hollows**, gaunt and withered figures transformed by the Wastes.
+
+Most have forgotten who they were. A few can still point to a village on your map and tell you the way home.
+
+At one of the last farms along the southern road lives a woman who has spent her whole life in the same house. When she was a little girl, the desert was a full day’s ride away.
+
+*This morning, she swept it off her doorstep.*

@@ -555,6 +555,10 @@ footer {
   .region-copy p:first-child {
     break-before: avoid;
   }
+  article .region-banner + p,
+  article .region-banner + .region-copy > p:first-child {
+    break-after: avoid;
+  }
   footer {
     margin-top: 4mm;
     padding: 2mm 0 0;
