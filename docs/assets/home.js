@@ -488,7 +488,7 @@
     ...Object.fromEntries(Object.entries(sites).map(([id, [label, name]]) => [id, [name, label]])),
   };
   for (const [region, keywords] of Object.entries({
-    North: "Frostharbor, mountains and trade",
+    North: "Tharnoks, Frosthold and Easthold",
     West: "Westwatch and the forest",
     Heartlands: "The capital and the twin lakes",
     East: "The Vestrielle Sea",
@@ -524,6 +524,7 @@
       const text = [
         detail,
         sites[id]?.[2],
+        id === "regionNorth" ? "Dwarven mountains trade fishing" : null,
         id === "adventure" ? "Westwatch Prologue Marwen Tobias Beck archery contest" : null,
       ].join(" ");
       return { id, score: name.toLowerCase().includes(term) ? 0 : text.toLowerCase().includes(term) ? 1 : 2 };

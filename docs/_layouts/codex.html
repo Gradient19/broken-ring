@@ -63,8 +63,14 @@
     // The full text stays available in print and when scripts are disabled.
     const areas = [];
     document.querySelectorAll('article > h3').forEach((heading, i) => {
-      const copy = heading.nextElementSibling;
-      if (!copy || copy.tagName !== 'P') return;
+      if (!heading.nextElementSibling?.matches('p')) return;
+      // Each region can have several consecutive Markdown paragraphs.
+      const copy = document.createElement('div');
+      copy.className = 'region-copy';
+      heading.after(copy);
+      while (copy.nextElementSibling?.matches('p')) {
+        copy.append(copy.nextElementSibling);
+      }
       const button = document.createElement('button');
       button.type = 'button';
       button.append(...heading.childNodes);

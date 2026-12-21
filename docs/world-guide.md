@@ -40,7 +40,15 @@ Though separated by great distances, their lives are woven together by trade, ne
 
 ### The North
 
-The northern mountains are rich in ore, but farmland is scarce. Ships bring much of the region’s food to ports such as Frostharbor, where local merchants pay the wages of the town guard.
+Where the Broken Ring Mountains meet the frozen waters of the north, snow-capped peaks rise above a rugged coastline.
+
+For generations, dwarven clans have carved their homes, workshops and great halls deep into the mountains. Hidden within the rock lie the **Tharnoks**, the ancestral strongholds of the clans. At the heart of the dwarven lands stands **Frosthold**, the largest dwarven city in the north.
+
+The mountains are rich in ore and gemstones, but fertile soil is rarer than gold. Grain travels north by road, river and sea. Wool, fish and finely crafted dwarven weapons make the journey in return.
+
+Despite the unforgiving cold, the great port of **Easthold** thrives even in the depths of winter. Should you wish to go fishing, you can take a boat through one of the channels kept clear of ice.
+
+*Or you can follow a tunnel through the cliffs and walk out onto the sea.*
 
 ### The West
 
