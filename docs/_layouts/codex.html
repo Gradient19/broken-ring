@@ -9,7 +9,7 @@
   <meta property="og:title" content="{{ page.title | escape }} · World Guide">
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:image" content="{{ '/assets/pine-river.webp' | absolute_url }}">
-  <link rel="preload" href="assets/fonts/cinzel-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cinzel-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/home.css">
   <link rel="stylesheet" href="assets/guide.css?v={{ site.github.build_revision }}">
 </head>
@@ -19,11 +19,19 @@
     <div class="bar">
       <a class="brand" href="./" aria-label="Gradient19 · Broken Ring home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"></path><path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"></path></svg><span>Gradient<span>/19</span></span></a>
       <nav class="brh-nav" aria-label="Contents">
-        <a href="./">Home</a>
         <a href="#prologue">Prologue</a>
         <a href="#the-known-realm">The Known Realm</a>
       </nav>
       <div class="brh-tools">
+        <div class="reading" hidden>
+          <button type="button" id="type-toggle" aria-label="Text size" aria-expanded="false" aria-controls="type-choices">Aa</button>
+          <div id="type-choices" role="group" aria-label="Text size" hidden>
+            <div>Text size</div>
+            <button type="button" data-scale="1" aria-pressed="true">100%</button>
+            <button type="button" data-scale="1.25" aria-pressed="false">125%</button>
+            <button type="button" data-scale="1.5" aria-pressed="false">150%</button>
+          </div>
+        </div>
         <button id="print-guide" type="button" aria-label="Print or save as PDF" hidden>
           <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"></path><rect x="6" y="14" width="12" height="8" rx="1"></rect></svg>
           <span>Print</span>
@@ -34,13 +42,13 @@
       <img src="assets/pine-river.webp" width="2172" height="724" alt="A sunlit trail follows a river through the pines toward the peaks of the Broken Ring Mountains." fetchpriority="high">
     </figure>
     <div class="intro">
-      <h1><span><b>W</b>orld</span> <span><b>G</b>uide</span></h1>
+      <h1>World Guide</h1>
       <div class="kicker">{{ page.title | escape }} <i aria-hidden="true"></i> {{ page.edition | escape }}</div>
     </div>
   </header>
   <main>
     <article aria-label="The world of Broken Ring">
-      <h2 class="chapter" id="prologue">Prologue</h2>
+      <h2 class="chapter" id="prologue"><span>Prologue</span></h2>
       {{ content }}
     </article>
   </main>
@@ -60,9 +68,74 @@
     printButton.hidden = false;
     printButton.addEventListener('click', () => window.print());
 
+    const reading = document.querySelector('.reading');
+    const typeToggle = document.getElementById('type-toggle');
+    const choices = document.getElementById('type-choices');
+    reading.hidden = false;
+    function showChoices(open) {
+      choices.hidden = !open;
+      typeToggle.setAttribute('aria-expanded', String(open));
+    }
+    typeToggle.addEventListener('click', () => showChoices(choices.hidden));
+    choices.querySelectorAll('button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.documentElement.style.setProperty('--reading-scale', button.dataset.scale);
+        choices.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        showChoices(false);
+        typeToggle.focus({preventScroll: true});
+      });
+    });
+    document.addEventListener('click', event => {
+      if (!reading.contains(event.target)) showChoices(false);
+    });
+    reading.addEventListener('focusout', event => {
+      if (event.relatedTarget && !reading.contains(event.relatedTarget)) showChoices(false);
+    });
+    reading.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        showChoices(false);
+        typeToggle.focus();
+      }
+    });
+
+    // Without scripts the name is a regular link to the note.
+    const note = document.getElementById('mountain-note');
+    const term = document.querySelector('a[href="#mountain-note"]');
+    if (note && term) {
+      function showNote(open) {
+        note.hidden = !open;
+        term.setAttribute('aria-expanded', String(open));
+      }
+      term.setAttribute('role', 'button');
+      term.setAttribute('aria-controls', note.id);
+      showNote(location.hash === '#' + note.id);
+      term.addEventListener('click', event => {
+        event.preventDefault();
+        showNote(note.hidden);
+      });
+      term.addEventListener('keydown', event => {
+        if (event.key === ' ') {
+          event.preventDefault();
+          term.click();
+        }
+      });
+      const close = note.querySelector('button');
+      close.hidden = false;
+      close.addEventListener('click', () => {
+        showNote(false);
+        term.focus({preventScroll: true});
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !note.hidden && choices.hidden && !reading.contains(event.target)) close.click();
+      });
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#' + note.id) showNote(true);
+      });
+    }
+
     // The full text stays available in print and when scripts are disabled.
     const areas = [];
-    document.querySelectorAll('article > h3').forEach((heading, i) => {
+    document.querySelectorAll('article > h3').forEach(heading => {
       if (!heading.nextElementSibling?.matches('p')) return;
       // Each region can have several consecutive Markdown paragraphs.
       const copy = document.createElement('div');
@@ -85,7 +158,7 @@
         button.setAttribute('aria-expanded', String(open));
       }
       button.addEventListener('click', () => show(copy.hidden));
-      show(i === 0 || heading.dataset.open === 'true' || location.hash === '#' + heading.id);
+      show(heading.dataset.open === 'true' || location.hash === '#' + heading.id);
       areas.push({heading, show});
     });
     // Keep bookmarks from the original Hungarian edition working.

@@ -7,38 +7,63 @@ edition: Free Edition
 description: Explore the lands within the Broken Ring Mountains, from the forests of Westwatch to the shores of the Vestrielle Sea and the shifting sands of the Southern Wastes.
 ---
 
-> Everyone has a story about what lies beyond the Ring.
->
-> Some speak of kingdoms older than the mountains themselves. Others tell of vast, uncharted lands, untouched by mortal hands. Some believe the world ends where the mountains meet the sky.
+> Everyone has a story about what lies beyond the Ring. Some speak of kingdoms older than the mountains themselves. Others tell of vast, uncharted lands, untouched by mortal hands. Some believe the world ends where the mountains meet the sky.
 >
 > Over the centuries, countless souls have braved the unforgiving peaks of the Ring in search of an answer.
 >
 > *None are known to have returned.*
 >
-> In the far south, the mountains part at a place known as Devil’s Pass.
+> In the far south, the mountains part at a place known as Devil’s&nbsp;Pass.
 >
 > *And all this time, the answer has been drifting in, grain&nbsp;by&nbsp;grain.*
 
-<div class="chapter-plate">
+<div class="chapter-plate" id="the-known-realm">
   <img src="assets/grain-by-grain.webp" width="2048" height="682" loading="lazy" decoding="async" alt="Beyond a farmhouse doorway, green fields give way to dunes. Sand has drifted over the threshold and gathered around an overturned jug." />
-  <h2 id="the-known-realm"><span class="banner-title"><b>T</b>he <b>K</b>nown <b>R</b>ealm</span></h2>
+  <h2><span class="banner-title">The Known Realm</span></h2>
 </div>
 
-<div class="compass-rule" aria-hidden="true"><span><i></i></span></div>
+<div class="mapmakers">
+  <img src="assets/woodcutter.webp" width="560" height="747" loading="lazy" decoding="async" alt="A woodcutter sketches trees on parchment with a stick of charcoal." />
+  <div class="voices" markdown="1">
 
-Ask a woodcutter to draw a map of the world, and chances are they’ll begin with the forest. Ask a sailor, and the first line on the page will be the coast.
+Ask a woodcutter to draw a map of the world, and chances are they’ll begin with the forest. <span>Ask a sailor, and the first line on the page will be the coast.</span>
 
 *Yet sooner or later, both will draw the mountains.*
 
-The **Broken Ring Mountains** form a vast, irregular arc around the known world. Within their embrace lie frozen shores, ancient forests and fertile plains. To the east, the land gives way to open sea. In the south, a great gap in the mountains opens onto the desert.
+  </div>
+  <img src="assets/sailor.webp" width="560" height="747" loading="lazy" decoding="async" alt="On the quay, a sailor traces the coastline with a quill." />
+</div>
+
+<div class="realm-columns">
+  <div class="geography" markdown="1">
+
+The [Broken Ring Mountains](#mountain-note) form a vast, irregular arc around the known world. Within their embrace lie frozen shores, ancient forests and fertile plains. To the east, the land gives way to open sea. In the south, a great gap in the mountains opens onto the desert.
+
+<aside id="mountain-note" aria-label="Broken Ring Mountains">
+  <div>Geography <button type="button" aria-label="Close note" hidden>×</button></div>
+  <p>In the north, the dwarven clans have carved entire cities into these mountains. Far to the south, the peaks part at Devil’s Pass.</p>
+</aside>
+
+  </div>
+  <div markdown="1">
 
 Over countless generations, the peoples of the Broken Ring have built kingdoms, carved cities into mountains and raised settlements along the banks of great rivers. Each has its own customs, ambitions and understanding of the world they share.
 
+  </div>
+</div>
+
 Though separated by great distances, their lives are woven together by trade, necessity and the roads that run between them.
+{: .thread }
 
-*The mountains gave the Ring its name. In time, the name came to mean everything within them.*
+<div class="compass-rule" aria-hidden="true"><span><i></i></span></div>
 
-### The North
+*The mountains gave the Ring its name. <span>In time, the name came to mean everything within them.</span>*
+{: .closing }
+
+<h3 class="north-gate" id="the-north">
+  <img src="assets/northern-coast.webp" width="1400" height="550" loading="lazy" decoding="async" alt="" />
+  <span>The North</span>
+</h3>
 
 Where the Broken Ring Mountains meet the frozen waters of the north, snow-capped peaks rise above a rugged coastline.
 
