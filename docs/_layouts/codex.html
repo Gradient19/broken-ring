@@ -10,7 +10,7 @@
   <meta property="og:description" content="{{ page.description | escape }}">
   <meta property="og:image" content="{{ '/assets/pine-river.webp' | absolute_url }}">
   <link rel="preload" href="assets/fonts/cinzel-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v={{ site.github.build_revision }}">
   <link rel="stylesheet" href="assets/guide.css?v={{ site.github.build_revision }}">
 </head>
 <body id="top">
@@ -23,6 +23,7 @@
         <a href="#the-known-realm">The Known Realm</a>
       </nav>
       <div class="brh-tools">
+        {% include layout-picker.html %}
         <div class="reading" hidden>
           <button type="button" id="type-toggle" aria-label="Text size" aria-expanded="false" aria-controls="type-choices">Aa</button>
           <div id="type-choices" role="group" aria-label="Text size" hidden>

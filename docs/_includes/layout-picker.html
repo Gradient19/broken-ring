@@ -1,0 +1,106 @@
+<div id="layout-picker" hidden>
+  <button type="button" id="layout-toggle" aria-controls="layout-options" aria-expanded="false">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#layout-auto"/></svg>
+    <span>Layout</span>
+  </button>
+  <div id="layout-options" role="group" aria-label="Page layout" hidden>
+    <div>Page layout</div>
+    <button type="button" data-layout="auto">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><g id="layout-auto"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 12h12m-9-3-3 3 3 3m6-6 3 3-3 3"/></g></svg>
+      <span>Auto</span> <small>Fit window</small>
+    </button>
+    <button type="button" data-layout="phone" data-width="390">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><g id="layout-phone"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18.5h2"/></g></svg>
+      <span>Phone</span> <small></small>
+    </button>
+    <button type="button" data-layout="tablet" data-width="900">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><g id="layout-tablet"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M11 18.5h2"/></g></svg>
+      <span>Tablet</span> <small></small>
+    </button>
+    <button type="button" data-layout="desktop" data-width="1440">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><g id="layout-desktop"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></g></svg>
+      <span>Desktop</span> <small></small>
+    </button>
+    <button type="button" id="phone-window" aria-label="Open phone view in a new window">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14m0-9H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+      Open phone window
+    </button>
+  </div>
+</div>
+<script>
+  (() => {
+    const picker = document.getElementById('layout-picker');
+    const toggle = document.getElementById('layout-toggle');
+    const options = document.getElementById('layout-options');
+    const modes = [...options.querySelectorAll('[data-layout]')];
+    const key = 'broken-ring.layout';
+    const page = document.documentElement;
+    const find = value => modes.find(button => button.dataset.layout === value);
+
+    function apply(button) {
+      const {layout, width} = button.dataset;
+      const name = button.querySelector('span').textContent;
+      if (width) page.style.setProperty('--page-width', width + 'px');
+      else page.style.removeProperty('--page-width');
+      modes.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      toggle.querySelector('use').setAttribute('href', '#layout-' + layout);
+      toggle.querySelector('span').textContent = width ? name : 'Layout';
+      toggle.setAttribute('aria-label', 'Page layout, ' + name);
+      toggle.toggleAttribute('data-preset', Boolean(width));
+      toggle.title = 'Page layout · ' + name;
+    }
+    function choose(button) {
+      apply(button);
+      // One tab can stay narrow while another uses the whole monitor.
+      try { sessionStorage.setItem(key, button.dataset.layout); } catch {}
+    }
+    function restore() {
+      let saved;
+      try { saved = sessionStorage.getItem(key); } catch {}
+      apply(find(saved) || find('auto'));
+    }
+    function show(open, returnFocus = false) {
+      options.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (returnFocus) toggle.focus({preventScroll: true});
+    }
+    for (const button of modes) {
+      const width = button.dataset.width;
+      if (width) button.querySelector('small').textContent = 'Up to ' + width + ' px';
+      button.addEventListener('click', () => {
+        choose(button);
+        show(false, true);
+      });
+    }
+    // Apply the saved width while parsing the header, before rendering the artwork.
+    const url = new URL(location.href);
+    const requested = find(url.searchParams.get('layout'));
+    if (requested) {
+      choose(requested);
+      url.searchParams.delete('layout');
+      try { history.replaceState(history.state, '', url); } catch {}
+    } else restore();
+    window.addEventListener('pageshow', event => { if (event.persisted) restore(); });
+    toggle.addEventListener('click', () => show(options.hidden));
+    document.addEventListener('click', event => {
+      if (!picker.contains(event.target)) show(false);
+    });
+    picker.addEventListener('focusout', event => {
+      if (event.relatedTarget && !picker.contains(event.relatedTarget)) show(false);
+    });
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !options.hidden) {
+        event.stopPropagation();
+        show(false, true);
+      }
+    });
+    document.getElementById('phone-window').addEventListener('click', () => {
+      const target = new URL(location.href);
+      target.searchParams.set('layout', 'phone');
+      const height = Math.min(900, screen.availHeight - 80);
+      window.open(target, '_blank', 'popup,noopener,width=' + find('phone').dataset.width + ',height=' + height);
+      show(false, true);
+    });
+    picker.hidden = false;
+  })();
+</script>
