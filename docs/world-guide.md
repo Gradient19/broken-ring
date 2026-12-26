@@ -65,7 +65,14 @@ Though separated by great distances, their lives are woven together by trade, ne
 {: .closing }
 
 <h3 class="north-gate" id="the-north">
-  <img src="assets/northern-coast.webp" width="1400" height="550" loading="lazy" decoding="async" alt="" />
+  <img class="gate-bridge" src="assets/frosthold-03-960.webp"
+       srcset="assets/frosthold-03-960.webp 960w, assets/frosthold-03-1920.webp 1920w"
+       sizes="auto, (max-width: 1440px) 66vw, 951px"
+       width="960" height="320" loading="lazy" decoding="async" alt="" />
+  <img class="gate-storm" src="assets/frosthold-04-960.webp"
+       srcset="assets/frosthold-04-960.webp 960w, assets/frosthold-04-1920.webp 1920w"
+       sizes="auto, (max-width: 625px) 108vw, 422px"
+       width="960" height="320" loading="lazy" decoding="async" alt="" />
   <span>The North</span>
 </h3>
 

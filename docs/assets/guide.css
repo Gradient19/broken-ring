@@ -424,26 +424,29 @@ footer {
     justify-content: center;
     flex-direction: column;
     gap: 6px;
-    min-height: clamp(108px, 15cqw, 210px);
+    min-height: 22cqw;
     padding: 20px 6%;
     text-shadow: 0 1px 8px var(--deep);
     letter-spacing: -.03em;
   }
+  /* Select a single Frosthold scene by reading width, including the Phone preset. */
+  .north-gate .gate-storm { display: none; }
   .north-gate img {
     position: absolute;
     z-index: -1;
     inset: 0 0 0 auto;
-    width: 76%;
+    width: 66%;
     height: 100%;
+    max-width: none;
     object-fit: cover;
-    mask-image: linear-gradient(90deg, transparent, #000 43%);
-  }
-  .north-gate::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(0deg, #08162899, transparent 45%, #08162866);
+    object-position: 61% center;
+    --left: linear-gradient(84deg, transparent 3.385%, rgba(0,0,0,0.026) 6.283%, rgba(0,0,0,0.14) 11.114%, rgba(0,0,0,0.42) 18.843%, rgba(0,0,0,0.78) 27.539%, rgba(0,0,0,0.96) 35.268%, #000 42.031%);
+    --bottom: linear-gradient(180deg, #000 69%, rgba(0,0,0,0.96) 75.2%, rgba(0,0,0,0.79) 81.4%, rgba(0,0,0,0.47) 87.6%, rgba(0,0,0,0.14) 93.8%, transparent 100%);
+    --layers: var(--left), var(--bottom);
+    -webkit-mask-image: var(--layers);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--layers);
+    mask-composite: intersect;
   }
   .north-gate button::before { content: "Next region"; }
   .north-gate button[aria-expanded=true]::before { content: "First region"; }
@@ -458,9 +461,26 @@ footer {
     clip-path: polygon(0 46%, 85% 46%, 54% 15%, 60% 9%, 100% 50%, 60% 91%, 54% 85%, 85% 54%, 0 54%);
   }
   .north-gate button[aria-expanded=true] span::after { transform: rotate(-90deg); }
-  @container page (max-width: 625px) {
-    .north-gate:not(:has(button)), .north-gate button { min-height: 31cqw; }
-    .north-gate img { width: 81%; mask-image: linear-gradient(90deg, transparent, #000 64%); }
+  @container guide (max-width: 625px) {
+    article .north-gate { font-size: clamp(20px, 6cqw, 26px); }
+    .north-gate:not(:has(button)), .north-gate button {
+      min-height: 36cqw;
+      padding-block: 3cqw 7.32cqw;
+      gap: 5px;
+    }
+    .north-gate button::before { font-size: 10px; }
+    .north-gate .gate-bridge { display: none; }
+    .north-gate .gate-storm {
+      display: block;
+      width: 88%;
+      object-position: 64% center;
+      --left: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.08) 6.5%, rgba(0,0,0,0.35) 13.5%, rgba(0,0,0,0.73) 20%, rgba(0,0,0,0.94) 26%, #000 32%);
+      --bottom: linear-gradient(180deg, #000 81%, rgba(0,0,0,0.96) 84.8%, rgba(0,0,0,0.79) 88.6%, rgba(0,0,0,0.47) 92.4%, rgba(0,0,0,0.14) 96.2%, transparent 100%);
+      --label: radial-gradient(ellipse 67.5% 40.8% at 0% 40%, transparent 38%, rgba(0,0,0,.06) 54%, rgba(0,0,0,.21) 65%, rgba(0,0,0,.57) 77%, rgba(0,0,0,.9) 88%, #000 100%);
+      --layers: var(--left), var(--bottom), var(--label);
+      -webkit-mask-composite: source-in, source-in;
+      mask-composite: intersect, intersect;
+    }
   }
   article .region-banner {
     position: relative;
