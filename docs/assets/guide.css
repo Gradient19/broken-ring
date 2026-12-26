@@ -169,7 +169,7 @@ blockquote { margin: 0; }
   blockquote p:last-child { max-width: none; margin-top: .28em; font-size: 1.19em; line-height: 1.27; }
   blockquote em { color: #ffe1a0; }
 
-  /* The threshold closes the prologue and carries the next title. */
+  /* The panorama closes the prologue and carries the next title. */
   .chapter-plate {
     position: relative;
     isolation: isolate;
@@ -291,7 +291,8 @@ blockquote { margin: 0; }
     blockquote p:nth-last-child(2) { margin-top: 1.15em; }
     blockquote p:last-child { margin-top: .66em; }
     .chapter-plate { min-height: 45cqw; }
-    .chapter-plate img, .chapter-plate::before { bottom: 6cqw; height: calc(100% - 6cqw); object-position: 84% center; }
+    .chapter-plate img, .chapter-plate::before { bottom: 6cqw; height: calc(100% - 6cqw); }
+    #the-known-realm img { object-position: 12% center; }
     .chapter-plate h2 { font-size: 8cqw; }
     .closing { font-size: 1.14em; }
     .closing span { margin-top: .28em; }

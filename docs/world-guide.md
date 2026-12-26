@@ -18,7 +18,11 @@ description: Explore the lands within the Broken Ring Mountains, from the forest
 > *And all this time, the answer has been drifting in, grain&nbsp;by&nbsp;grain.*
 
 <div class="chapter-plate" id="the-known-realm">
-  <img src="assets/grain-by-grain.webp" width="2048" height="682" loading="lazy" decoding="async" alt="Beyond a farmhouse doorway, green fields give way to dunes. Sand has drifted over the threshold and gathered around an overturned jug." />
+  <img src="assets/devils-pass-1500.webp"
+       srcset="assets/devils-pass-960.webp 960w, assets/devils-pass-1500.webp 1500w, assets/devils-pass-2400.webp 2400w, assets/devils-pass-3840.webp 3840w"
+       sizes="auto, (max-width: 625px) 107vw, (max-width: 1440px) 100vw, 1440px"
+       width="1500" height="550" loading="lazy" decoding="async"
+       alt="Golden dunes narrow to a ribbon at Devil’s Pass, then fan out across the wheat fields beside a watermill." />
   <h2><span class="banner-title">The Known Realm</span></h2>
 </div>
 
