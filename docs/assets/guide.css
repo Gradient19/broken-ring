@@ -670,6 +670,7 @@ footer {
     padding: 0;
   }
   article > p:has(+ h3),
+  article p:has(+ p.east-ice),
   .region-copy p:last-child {
     margin-bottom: 2mm;
   }
@@ -686,4 +687,33 @@ footer {
     color: #80501f;
     font-size: 9pt;
   }
+}
+
+/* The Easthold illustrations already have feathered edges. */
+@media screen {
+  article p.east-ice {
+    margin-block: .45em .85em;
+    break-inside: avoid;
+    line-height: 0;
+  }
+  article p.east-ice img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  article p:has(+ p.east-ice) {
+    margin-bottom: .6em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  @container guide (max-width: 625px) {
+    article p.east-ice img {
+      width: 111%;
+      max-width: none;
+      margin-inline: -5.5%;
+    }
+  }
+}
+@media print {
+  article p.east-ice { display: none; }
 }

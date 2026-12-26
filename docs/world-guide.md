@@ -86,6 +86,14 @@ Despite the unforgiving cold, the great port of **Easthold** thrives even in the
 
 *Or you can follow a tunnel through the cliffs and walk out onto the sea.*
 
+<p class="east-ice">
+  <img src="assets/easthold-01-880.webp"
+       srcset="assets/easthold-01-880.webp 880w, assets/easthold-01-1760.webp 1760w"
+       sizes="auto, (max-width: 625px) 98vw, (max-width: 860px) 88vw, 755px"
+       width="880" height="400" loading="lazy" decoding="async"
+       alt="A dwarf on the sea ice and a fisherman sailing in a cleared channel wave to each other." />
+</p>
+
 ### The West
 
 Green leaves mark the lands of men, the old saying goes, and crimson leaves the lands of elves.
