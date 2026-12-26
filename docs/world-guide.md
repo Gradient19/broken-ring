@@ -27,7 +27,7 @@ description: Explore the lands within the Broken Ring Mountains, from the forest
 </div>
 
 <div class="mapmakers">
-  <img src="assets/woodcutter.webp" width="560" height="747" loading="lazy" decoding="async" alt="A woodcutter sketches trees on parchment with a stick of charcoal." />
+  <img src="assets/mapmakers-woodcutter.webp" width="624" height="832" loading="lazy" decoding="async" alt="The woodcutter’s sketched pines become living trees along a path to the mountains." />
   <div class="voices" markdown="1">
 
 Ask a woodcutter to draw a map of the world, and chances are they’ll begin with the forest. <span>Ask a sailor, and the first line on the page will be the coast.</span>
@@ -35,7 +35,7 @@ Ask a woodcutter to draw a map of the world, and chances are they’ll begin wit
 *Yet sooner or later, both will draw the mountains.*
 
   </div>
-  <img src="assets/sailor.webp" width="560" height="747" loading="lazy" decoding="async" alt="On the quay, a sailor traces the coastline with a quill." />
+  <img src="assets/mapmakers-sailor.webp" width="624" height="832" loading="lazy" decoding="async" alt="A little sailboat crosses the inlet taking shape at the sailor’s quill." />
 </div>
 
 <div class="realm-columns">

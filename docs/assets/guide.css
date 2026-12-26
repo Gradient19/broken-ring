@@ -254,13 +254,6 @@ blockquote { margin: 0; }
   .closing em { color: #ffe3a7; }
 
   /* Follow available text space, including the reader's font size. */
-  @container guide (max-width: 37.2em) {
-    .mapmakers { grid-template-columns: 1fr 1fr; gap: 0; width: 89%; margin-block: 1em; }
-    .mapmakers img { width: min(100%, 230px); justify-self: center; }
-    .voices { grid-area: 2/1/3/3; margin-top: 1.05em; font-size: 1em; }
-    .voices span { display: inline; }
-    .voices p + p { margin-top: .6em; }
-  }
   @container guide (max-width: 38.7em) {
     .realm-columns { display: block; width: min(87%, 33em); }
     .realm-columns::before { display: none; }
@@ -275,6 +268,19 @@ blockquote { margin: 0; }
     .brh-tools #print-guide span { display: none; }
     .chapter-plate { min-height: 38cqw; }
     .mapmakers { margin-block: 3.6cqw; }
+  }
+  @container guide (max-width: 37.2em) {
+    .mapmakers {
+      grid-template-columns: 1fr 1fr;
+      justify-items: center;
+      gap: 0;
+      width: min(88%, 510px);
+      margin-block: .8em 1.55em;
+    }
+    .mapmakers img { width: min(91%, 205px); }
+    .voices { grid-area: 2/1/3/3; width: 100%; margin-top: .85em; font-size: 1em; line-height: 1.38; }
+    .voices span { margin-top: .52em; }
+    .voices p + p { max-width: 17em; margin: .94em auto 0; }
   }
   @container page (max-width: 675px) {
     .bar { display: flex; min-height: 50px; margin-inline: 5.4%; }
