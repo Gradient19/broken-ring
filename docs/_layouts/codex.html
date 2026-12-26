@@ -8,7 +8,7 @@
   <meta name="description" content="{{ page.description | escape }}">
   <meta property="og:title" content="{{ page.title | escape }} · World Guide">
   <meta property="og:description" content="{{ page.description | escape }}">
-  <meta property="og:image" content="{{ '/assets/pine-river.webp' | absolute_url }}">
+  <meta property="og:image" content="{{ '/assets/footprints-1500.webp' | absolute_url }}">
   <link rel="preload" href="assets/fonts/cinzel-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/home.css?v={{ site.github.build_revision }}">
   <link rel="stylesheet" href="assets/guide.css?v={{ site.github.build_revision }}">
@@ -40,7 +40,12 @@
       </div>
     </div>
     <figure class="plate">
-      <img src="assets/pine-river.webp" width="2172" height="724" alt="A sunlit trail follows a river through the pines toward the peaks of the Broken Ring Mountains." fetchpriority="high">
+      <img src="assets/footprints-1500.webp"
+           srcset="assets/footprints-960.webp 960w, assets/footprints-1500.webp 1500w,
+                   assets/footprints-2400.webp 2400w, assets/footprints-3840.webp 3840w"
+           sizes="(max-width: 625px) 172vw, (max-width: 824px) 112vw, 100vw"
+           width="1500" height="550" fetchpriority="high"
+           alt="A single trail of footprints winds past a red ribbon on a snowy ridge and disappears into the mist.">
     </figure>
     <div class="intro">
       <h1>World Guide</h1>
