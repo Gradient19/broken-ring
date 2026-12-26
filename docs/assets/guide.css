@@ -88,7 +88,7 @@ blockquote { margin: 0; }
     border: 1px solid #b89a6266;
     box-shadow: 0 8px 26px #04132266;
   }
-  #type-choices div, #mountain-note div, .north-gate button::before {
+  #type-choices div, #mountain-note div, .region-gate button::before {
     font: 500 11px/1.3 var(--ui);
     letter-spacing: .22em;
     text-transform: uppercase;
@@ -408,8 +408,8 @@ footer {
   .region-copy { padding: .8em 0 .3em; }
   article h3 button { gap: .6em; }
   article h3:first-of-type { margin: clamp(30px, 4.4cqw, 58px) auto 0; }
-  /* The first region's banner is the control for its actual text. */
-  article .north-gate {
+  /* The banner is the control for its region. */
+  article .region-gate {
     position: relative;
     isolation: isolate;
     width: 100%;
@@ -418,7 +418,7 @@ footer {
     font: 500 clamp(26px, 3.8cqw, 48px)/1.18 var(--display);
     color: var(--paper);
   }
-  .north-gate:not(:has(button)), .north-gate button {
+  .region-gate:not(:has(button)), .region-gate button {
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -430,8 +430,8 @@ footer {
     letter-spacing: -.03em;
   }
   /* Select a single Frosthold scene by reading width, including the Phone preset. */
-  .north-gate .gate-storm { display: none; }
-  .north-gate img {
+  .region-gate .gate-storm { display: none; }
+  .region-gate img {
     position: absolute;
     z-index: -1;
     inset: 0 0 0 auto;
@@ -448,30 +448,30 @@ footer {
     mask-image: var(--layers);
     mask-composite: intersect;
   }
-  .north-gate button::before { content: "Next region"; }
-  .north-gate button[aria-expanded=true]::before { content: "First region"; }
-  .north-gate button:focus-visible { outline-offset: -4px; }
-  .north-gate button::after { display: none; }
-  .north-gate span { display: flex; align-items: center; gap: .4em; }
-  .north-gate button span::after {
+  #the-north button::before { content: "First region"; }
+  #the-west button::before { content: "Second region"; }
+  .region-gate button:focus-visible { outline-offset: -4px; }
+  .region-gate button::after { display: none; }
+  .region-gate span { display: flex; align-items: center; gap: .4em; }
+  .region-gate button span::after {
     content: "";
     width: .75em;
     height: .75em;
     background: var(--gold);
     clip-path: polygon(0 46%, 85% 46%, 54% 15%, 60% 9%, 100% 50%, 60% 91%, 54% 85%, 85% 54%, 0 54%);
   }
-  .north-gate button[aria-expanded=true] span::after { transform: rotate(-90deg); }
+  .region-gate button[aria-expanded=true] span::after { transform: rotate(-90deg); }
   @container guide (max-width: 625px) {
-    article .north-gate { font-size: clamp(20px, 6cqw, 26px); }
-    .north-gate:not(:has(button)), .north-gate button {
+    article .region-gate { font-size: clamp(20px, 6cqw, 26px); }
+    .region-gate:not(:has(button)), .region-gate button {
       min-height: 36cqw;
       padding-block: 3cqw 7.32cqw;
       gap: 5px;
     }
-    .north-gate button::before { font-size: 10px; }
-    .north-gate .gate-bridge { display: none; }
-    .north-gate .gate-storm {
-      display: block;
+    .region-gate button::before { font-size: 10px; }
+    .region-gate .gate-bridge { display: none; }
+    .region-gate .gate-storm { display: block; }
+    .region-gate img {
       width: 88%;
       object-position: 64% center;
       --left: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.08) 6.5%, rgba(0,0,0,0.35) 13.5%, rgba(0,0,0,0.73) 20%, rgba(0,0,0,0.94) 26%, #000 32%);
@@ -482,6 +482,7 @@ footer {
       mask-composite: intersect, intersect;
     }
   }
+  .region-gate .gate-town { object-position: center top; }
   article .region-banner {
     position: relative;
     isolation: isolate;
@@ -564,7 +565,8 @@ footer {
   .plate::after,
   .panorama::after,
   .mapmakers img,
-  .north-gate img,
+  .region-gate img,
+  article p.region-art,
   #mountain-note,
   .region-banner img,
   .compass-rule,
@@ -670,7 +672,7 @@ footer {
     padding: 0;
   }
   article > p:has(+ h3),
-  article p:has(+ p.east-ice),
+  article p:has(+ p.region-end),
   .region-copy p:last-child {
     margin-bottom: 2mm;
   }
@@ -689,31 +691,38 @@ footer {
   }
 }
 
-/* The Easthold illustrations already have feathered edges. */
+/* Inline paintings and end plates stay inside the collapsible text. */
 @media screen {
-  article p.east-ice {
-    margin-block: .45em .85em;
+  article p.region-art {
+    margin-block: .1em 1em;
     break-inside: avoid;
     line-height: 0;
   }
-  article p.east-ice img {
+  article p.region-end { margin-block: .45em .85em; }
+  article p.region-art img {
     display: block;
     width: 100%;
     height: auto;
   }
-  article p:has(+ p.east-ice) {
+  article p:has(+ p.region-end) {
     margin-bottom: .6em;
     text-align: center;
     text-wrap: balance;
   }
+  /* The other paintings already have transparent edges. */
+  .region-art .window-frame {
+    --edges: linear-gradient(90deg, transparent, #000 6% 94%, transparent),
+             linear-gradient(transparent, #000 9% 91%, transparent);
+    -webkit-mask-image: var(--edges);
+    -webkit-mask-composite: source-in;
+    mask-image: var(--edges);
+    mask-composite: intersect;
+  }
   @container guide (max-width: 625px) {
-    article p.east-ice img {
+    article p.region-art img {
       width: 111%;
       max-width: none;
       margin-inline: -5.5%;
     }
   }
-}
-@media print {
-  article p.east-ice { display: none; }
 }

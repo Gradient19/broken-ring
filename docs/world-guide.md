@@ -64,7 +64,7 @@ Though separated by great distances, their lives are woven together by trade, ne
 *The mountains gave the Ring its name. <span>In time, the name came to mean everything within them.</span>*
 {: .closing }
 
-<h3 class="north-gate" id="the-north">
+<h3 class="region-gate" id="the-north">
   <img class="gate-bridge" src="assets/frosthold-03-960.webp"
        srcset="assets/frosthold-03-960.webp 960w, assets/frosthold-03-1920.webp 1920w"
        sizes="auto, (max-width: 1440px) 66vw, 951px"
@@ -86,7 +86,7 @@ Despite the unforgiving cold, the great port of **Easthold** thrives even in the
 
 *Or you can follow a tunnel through the cliffs and walk out onto the sea.*
 
-<p class="east-ice">
+<p class="region-art region-end">
   <img src="assets/easthold-01-880.webp"
        srcset="assets/easthold-01-880.webp 880w, assets/easthold-01-1760.webp 1760w"
        sizes="auto, (max-width: 625px) 98vw, (max-width: 860px) 88vw, 755px"
@@ -94,7 +94,13 @@ Despite the unforgiving cold, the great port of **Easthold** thrives even in the
        alt="A dwarf on the sea ice and a fisherman sailing in a cleared channel wave to each other." />
 </p>
 
-### The West
+<h3 class="region-gate" id="the-west">
+  <img class="gate-town" src="assets/westwatch-homecoming-824.webp"
+       srcset="assets/westwatch-homecoming-824.webp 824w, assets/westwatch-homecoming-1448.webp 1448w"
+       sizes="auto, (max-width: 625px) 88vw, (max-width: 1440px) 66vw, 951px"
+       width="1448" height="431" loading="lazy" decoding="async" alt="" />
+  <span>The West</span>
+</h3>
 
 Green leaves mark the lands of men, the old saying goes, and crimson leaves the lands of elves.
 
@@ -106,6 +112,14 @@ For a season each year, a faint red light pulses beneath their bark after dusk. 
 
 Most elves you encounter in the outer woods are solitary hunters, ranging far on foot. Farther west, you might walk beneath an entire elven settlement without ever knowing it was there.
 
+<p class="region-art">
+  <img src="assets/the-west-03-880.webp"
+       srcset="assets/the-west-03-880.webp 880w, assets/the-west-03-1760.webp 1760w"
+       sizes="auto, (max-width: 625px) 98vw, (max-width: 860px) 88vw, 755px"
+       width="880" height="495" loading="lazy" decoding="async"
+       alt="A hand draws back a curtain above the timber road. Beside a steaming mug and torn bread, someone watches a logging wagon pass below." />
+</p>
+
 Humans came for the timber. Naturally resistant to both fire and magic, **crimsonwood** forms the hulls of the Crown’s **Red Fleet**. Guarded wagons carry the finest logs east. With each passing year, the cutting grounds push farther west.
 
 At the edge of the forest stands Westwatch, a small palisaded town whose lanterns have guided many a lost traveller to safety. Where gathering crimsonwood once meant long and perilous expeditions, a woodcutter here can fell a tree by noon and still be home for supper. Good pay for an honest day’s work.
@@ -113,6 +127,14 @@ At the edge of the forest stands Westwatch, a small palisaded town whose lantern
 Over supper, the woodcutters sometimes tell stories of the strange wooden houses that came crashing down with the trees. Empty, they are always quick to add. Abandoned long ago.
 
 *Around the time Westwatch was built.*
+
+<p class="region-art region-end">
+  <img class="window-frame" src="assets/westwatch-window-824.webp"
+       srcset="assets/westwatch-window-824.webp 824w, assets/westwatch-window-1448.webp 1448w"
+       sizes="auto, (max-width: 625px) 98vw, (max-width: 860px) 88vw, 755px"
+       width="1448" height="647" loading="lazy" decoding="async"
+       alt="A broken, carved window frame lies among splintered branches. Through it, the lights of Westwatch glow beneath the crimson tree." />
+</p>
 
 ### The Heartlands
 
